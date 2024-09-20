@@ -1,4 +1,3 @@
-
 package com.bliss.www.repository;
 
 import java.util.List;
@@ -13,5 +12,6 @@ public interface ApplicationRepository extends JpaRepository<Application, Long>{
 	Application findByUsername(String username);
 	 Application findByUsernameAndEmail(String username, String email);
 	 boolean existsByUsername(String username);
+	 List<Application> findAllByOrderByIdAsc();
 
 }

@@ -1,4 +1,3 @@
-
 package com.bliss.www.service;
 
 import java.time.LocalDate;
@@ -47,7 +46,7 @@ public class ApplicationService {
     }
 
     public List<Application> getAllApplications() {
-        return applicationRepository.findAll();
+        return applicationRepository.findAllByOrderByIdAsc();
     }
 
     public Optional<Application> getApplicationById(Long id) {
