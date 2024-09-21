@@ -22,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.bliss.www.dto.UsernameCheckResponse;
 import com.bliss.www.model.Application;
 import com.bliss.www.service.ApplicationService;
+import com.bliss.www.service.ImageService;
 
 @CrossOrigin(origins = "https://hostel-management-system1.netlify.app/")
 @ComponentScan(basePackages = {"com.bliss.www.controller", "com.bliss.www.service"})
@@ -31,6 +32,8 @@ public class ApplicationController  {
    
 	@Autowired
     private ApplicationService applicationService;
+	  @Autowired
+	    private ImageService imageService;
 
     @PostMapping("/addapplication")
     public ResponseEntity<Application> createApplication(@RequestBody Application application) {
@@ -64,6 +67,11 @@ public class ApplicationController  {
     public ResponseEntity<Void> vacateApplication(@PathVariable Long id) {
         boolean isUpdated = applicationService.vacateApplicationById(id);
         if (isUpdated) {
+            // Call the imageService to delete the image
+            boolean isImageDeleted = imageService.deleteImage(id);
+            if (!isImageDeleted) {
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build(); // 500 Internal Server Error
+            }
             return ResponseEntity.noContent().build(); // 204 No Content
         } else {
             return ResponseEntity.notFound().build(); // 404 Not Found
