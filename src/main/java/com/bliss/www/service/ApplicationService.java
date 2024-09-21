@@ -52,6 +52,9 @@ public class ApplicationService {
     public Optional<Application> getApplicationById(Long id) {
         return applicationRepository.findById(id);
     }
+    public void deleteApplication(Long id) {
+        applicationRepository.deleteById(id);
+    }
 
     public boolean vacateApplicationById(Long id) {
         Optional<Application> applicationOptional = applicationRepository.findById(id);

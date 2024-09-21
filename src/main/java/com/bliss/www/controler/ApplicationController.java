@@ -53,6 +53,12 @@ public class ApplicationController  {
         Optional<Application> application = applicationService.getApplicationById(id);
         return ResponseEntity.ok(application);
     }
+    
+    @DeleteMapping("/deleteapplication/{id}")
+    public ResponseEntity<Void> deleteApplication(@PathVariable Long id) {
+        applicationService.deleteApplication(id);
+        return ResponseEntity.noContent().build();
+    }
 
     @DeleteMapping("/vacate/{id}")
     public ResponseEntity<Void> vacateApplication(@PathVariable Long id) {
