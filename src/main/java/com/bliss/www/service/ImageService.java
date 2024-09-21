@@ -56,12 +56,17 @@ public class ImageService {
         return imageRepository.findById(id);
     }
     public boolean deleteImage(Long id) {
-        Optional<Image> applicationOptional = imageRepository.findById(id);
-        if (applicationOptional.isPresent()) {
-            Image application = applicationOptional.get();
-            imageRepository.delete(application); // Actual delete
-            return true;
+        // Check if the image exists
+        if (imageRepository.existsById(id)) {
+            try {
+                // Delete the image
+                imageRepository.deleteById(id);
+                return true;
+            } catch (Exception e) {
+                // Log the exception if needed
+                return false;
+            }
         }
-        return false; // Entity not found
+        return false; // Image not found
     }
 }
