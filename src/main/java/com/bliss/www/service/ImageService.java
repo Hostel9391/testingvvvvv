@@ -1,3 +1,4 @@
+
 package com.bliss.www.service;
 
 import java.io.IOException;
@@ -7,7 +8,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.bliss.www.model.Application;
 import com.bliss.www.model.Image;
 import com.bliss.www.repository.ImageRepository;
 
@@ -69,4 +69,9 @@ public class ImageService {
         }
         return false; // Image not found
     }
+
+	public  Image addName(Image image) {
+		// TODO Auto-generated method stub
+		return imageRepository.save(image);
+	}
 }

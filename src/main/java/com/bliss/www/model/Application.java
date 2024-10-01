@@ -1,4 +1,3 @@
-
 package com.bliss.www.model;
 
 import jakarta.persistence.Column;
@@ -12,11 +11,11 @@ import lombok.Data;
 
 @Entity
 @Data
-@Table(name="application_table_1")
+@Table(name="application_table_2")
 public class Application {
 	@Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "application_seq")
-    @SequenceGenerator(name = "application_seq", sequenceName = "application_sequence", allocationSize = 1, initialValue = 1)
+	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "application_seq")
+	@SequenceGenerator(name = "application_seq", sequenceName = "application_sequence", allocationSize = 1, initialValue = 1)
 	    private Long id;
 
 	    private String dateOfJoining;
@@ -41,6 +40,10 @@ public class Application {
 	    private String username;
 	    private String email;
 	    private String password;
+	    private String hostelname;
+	    
+	    private String did;
+	    
 	   
 		 
 	    public String getVacatedFromHostel() {
@@ -50,5 +53,6 @@ public class Application {
 	    public void setVacatedFromHostel(String vacatedFromHostel) {
 	        this.vacatedFromHostel = vacatedFromHostel;
 	    }
+	  
 	     
 }

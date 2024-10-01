@@ -1,7 +1,6 @@
 package com.bliss.www.controler;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.ComponentScan;
@@ -15,50 +14,59 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.bliss.www.model.Room;
 import com.bliss.www.service.RoomService;
 
-@CrossOrigin(origins = "https://hostel-management-system1.netlify.app/")
+@CrossOrigin(origins = "https://hostelmobileapp.netlify.app/")
 @ComponentScan(basePackages = {"com.bliss.www.controller", "com.bliss.www.service"})
 @RestController
 @RequestMapping("/api/rooms")
 public class RoomController {
 
-	private final RoomService roomService;
-
     @Autowired
-    public RoomController(RoomService roomService) {
-        this.roomService = roomService;
+    private RoomService roomService;
+
+    // Create a new room
+    @PostMapping("/addroom")
+    public Room createRoom(@RequestBody Room room) {
+        return roomService.createRoom(room);
     }
 
+    // Get a room by ID
+    @GetMapping("/{id}")
+    public Room getRoomById(@PathVariable Long id) {
+        return roomService.getRoomById(id);
+    }
+
+    // Get all rooms
     @GetMapping("/getroom")
     public List<Room> getAllRooms() {
         return roomService.getAllRooms();
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Room> getRoomById(@PathVariable Long id) {
-        Optional<Room> room = roomService.getRoomById(id);
-        return room.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    // Get rooms by hostel name
+    @GetMapping("/byHostelName")
+    public List<Room> getRoomsByHostelName(@RequestParam String hostelName) {
+        return roomService.getRoomsByHostelName(hostelName);
     }
 
-    @PostMapping("/addroom")
-    public ResponseEntity<Room> createRoom(@RequestBody Room room) {
-        Room savedRoom = roomService.createRoom(room);
-        return ResponseEntity.status(HttpStatus.CREATED).body(savedRoom);
-    }
-
+    // Update a room
     @PutMapping("/updateroom/{id}")
-    public ResponseEntity<Room> updateRoom(@PathVariable Long id, @RequestBody Room room) {
-        Room updatedRoom = roomService.updateRoom(id, room);
-        return updatedRoom != null ? ResponseEntity.ok(updatedRoom) : ResponseEntity.notFound().build();
+    public Room updateRoom(@PathVariable Long id, @RequestBody Room roomDetails) {
+        return roomService.updateRoom(id, roomDetails);
     }
 
+    // Delete a room
     @DeleteMapping("/deleteroom/{id}")
-    public ResponseEntity<Void> deleteRoom(@PathVariable Long id) {
+    public void deleteRoom(@PathVariable Long id) {
         roomService.deleteRoom(id);
-        return ResponseEntity.noContent().build();
+    }
+    @GetMapping("/rooms/{hostelName}")
+    public ResponseEntity<List<Room>> getReviewsByHostelName(@PathVariable String hostelName) {
+        List<Room> room = roomService.getReviewsByHostelName(hostelName);
+        return new ResponseEntity<>(room, HttpStatus.OK);
     }
 }

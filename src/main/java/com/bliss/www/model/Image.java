@@ -1,3 +1,4 @@
+
 package com.bliss.www.model;
 
 import jakarta.persistence.Entity;
@@ -10,7 +11,7 @@ import lombok.Data;
 
 @Entity
 @Data
-@Table(name = "api/image")
+@Table(name = "api-images")
 public class Image {
 
     @Id
@@ -37,6 +38,8 @@ public class Image {
     private String contentType3;
 
     private String role;
+    
+    private String hostelname;
 
     // Getters and Setters
 }

@@ -1,4 +1,4 @@
-package com.bliss.www.controler;
+ package com.bliss.www.controler;
 
 
 import java.util.List;
@@ -19,11 +19,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.bliss.www.dto.PasswordUpdateRequest;
 import com.bliss.www.dto.UsernameCheckResponse;
 import com.bliss.www.model.Application;
 import com.bliss.www.service.ApplicationService;
 
-@CrossOrigin(origins = "https://hostel-management-system1.netlify.app/")
+@CrossOrigin(origins = "https://hostelmobileapp.netlify.app/")
 @ComponentScan(basePackages = {"com.bliss.www.controller", "com.bliss.www.service"})
 @RestController
 @RequestMapping("/api/applications")
@@ -42,12 +43,21 @@ public class ApplicationController  {
         return ResponseEntity.ok(savedApplication);
     }
 
-    @GetMapping("/getapplication")
-    public ResponseEntity<List<Application>> getAllApplications() {
-        List<Application> applications = applicationService.getAllApplications();
+    @GetMapping("/by-hostel")
+    public ResponseEntity<List<Application>> getApplicationsByHostelName(@RequestParam String hostelName) {
+        List<Application> applications = applicationService.getApplicationsByHostelName(hostelName);
         return ResponseEntity.ok(applications);
     }
+//    @GetMapping("/getapplication")
+//    public List<Application> getRoomsByHostelName(@RequestParam String hostelname) {
+//        return applicationService.getRoomsByHostelName(hostelname);
+//    }
 
+    @GetMapping("/getapplication")
+    public List<Application> getRoomsByHostelName(@RequestParam String hostelname) {
+        return applicationService.getRoomsByHostelName(hostelname);
+    }
+    
     @GetMapping("/get/{id}")
     public ResponseEntity<Optional<Application>> getApplicationById(@PathVariable Long id) {
         Optional<Application> application = applicationService.getApplicationById(id);
@@ -84,10 +94,16 @@ public class ApplicationController  {
         }
     }
      
-    @GetMapping("/vacated")
-    public List<Application> getVacatedApplications() {
-        return applicationService.getVacatedApplications();
+//    @GetMapping("/vacate/{hostelName}")
+//    public List<Application> getVacatedApplicationsByHostelName(@PathVariable String hostelName) {
+//        return applicationService.getVacatedApplicationsByHostelName(hostelName);
+//    }
+
+    @GetMapping("/vacate/{hostelName}")
+    public List<Application> getVacatedApplicationsByHostelName(@PathVariable String hostelName) {
+        return applicationService.getVacatedApplicationsByHostelName(hostelName);
     }
+    
     
     @PostMapping("/login")
     public ResponseEntity<Application> login(@RequestBody Application application) {
@@ -114,5 +130,33 @@ public class ApplicationController  {
         return new UsernameCheckResponse(exists);
     }
 
+ // Endpoint to get applications by 'did'
+    @GetMapping("/getByDid/{did}")
+    public List<Application> getApplicationsByDid(@PathVariable String did) {
+        return applicationService.getApplicationsByDid(did);
+    }
+    
+    @PutMapping("/update-password")
+    public ResponseEntity<String> updatePassword(@RequestBody PasswordUpdateRequest request) {
+        boolean isUpdated = applicationService.updatePassword(request.getDid(), request.getPassword());
+        if (isUpdated) {
+            return ResponseEntity.ok("Password updated successfully.");
+        } else {
+            return ResponseEntity.badRequest().body("Failed to update password. Did not found.");
+        }
+    }
+    @GetMapping("/applications/role/{role}")
+    public List<Application> getApplicationsByRole(@PathVariable String role) {
+        return applicationService.getApplicationsByRole(role);
+    }
+    
+    @GetMapping("/with-did")
+    public ResponseEntity<List<Application>> getApplicationsWithDid() {
+        List<Application> applications = applicationService.findByDidIsNotNull();
+        return ResponseEntity.ok(applications);
+    }
+     
+    
+    
      
 }

@@ -1,4 +1,4 @@
-package com.bliss.www.service;
+ package com.bliss.www.service;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -92,9 +92,9 @@ public class ApplicationService {
         return null; // Return null if the application does not exist
     }
      
-    public List<Application> getVacatedApplications() {
-        return applicationRepository.findByVacatedFromHostel("true");
-    }
+//    public List<Application> getVacatedApplications() {
+//        return applicationRepository.findByVacatedFromHostel("true");
+//    }
     public Application loginByUsernameAndPassword(String username, String password) {
         Application user = applicationRepository.findByUsername(username);
         if (user != null && user.getPassword().equals(password)) {
@@ -114,6 +114,44 @@ public class ApplicationService {
     public boolean doesUsernameExist(String username) {
         return applicationRepository.existsByUsername(username);
     }
+//    public List<Application> getRoomsByHostelName(String hostelname) {
+//        return applicationRepository.findByHostelnameOrderByIdAsc(hostelname);
+//    }
+    
+    public List<Application> getRoomsByHostelName(String hostelname) {
+        return applicationRepository.findByHostelnameOrderByIdAsc(hostelname);
+    }
 
 
+    public List<Application> getApplicationsByHostelName(String hostelname) {
+		// TODO Auto-generated method stub
+		return applicationRepository.findByHostelname(hostelname);
+	}
+//    public List<Application> getVacatedApplicationsByHostelName(String hostelname) {
+//        return applicationRepository.findByHostelnameAndVacatedFromHostelOrderByIdAsc(hostelname, "true");
+//    }   
+    
+    public List<Application> getVacatedApplicationsByHostelName(String hostelname) {
+        return applicationRepository.findByHostelnameAndVacatedFromHostelOrderByIdAsc(hostelname, "true");
+    }
+    
+    // Fetch applications by 'did'
+    public List<Application> getApplicationsByDid(String did) {
+        return applicationRepository.findByDid(did);
+    }
+    
+    public boolean updatePassword(String did, String password) {
+        int rowsUpdated = applicationRepository.updatePasswordByDid(password, did);
+        return rowsUpdated > 0; // Return true if at least one row was updated
+    }
+    public List<Application> getApplicationsByRole(String role) {
+        return applicationRepository.findByRole(role);
+    }
+
+    public List<Application> findByDidIsNotNull() {
+        return applicationRepository.findByDidIsNotNull();
+    }
+  
+
+     
      }
