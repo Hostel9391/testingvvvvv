@@ -1,18 +1,14 @@
 package com.bliss.www.controler;
 
-
 import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.bliss.www.model.HostelOwner;
 import com.bliss.www.service.HostelOwnerService;
@@ -47,5 +43,39 @@ public class HostelOwnerController {
     @DeleteMapping("/{id}")
     public void deleteOwner(@PathVariable Integer id) {
         service.deleteOwner(id);
+    }
+
+    @PostMapping("/{id}/upload-images")
+    public HostelOwner uploadImages(
+            @PathVariable Integer id,
+            @RequestParam(required = false) MultipartFile profileImage,
+            @RequestParam(required = false) MultipartFile aadharFrontImage,
+            @RequestParam(required = false) MultipartFile aadharBackImage
+    ) throws Exception {
+        return service.uploadImages(id, profileImage, aadharFrontImage, aadharBackImage);
+    }
+
+    @GetMapping("/{id}/profile-image")
+    public ResponseEntity<byte[]> getProfileImage(@PathVariable Integer id) {
+        byte[] image = service.getProfileImage(id);
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_TYPE, MediaType.IMAGE_JPEG_VALUE)
+                .body(image);
+    }
+
+    @GetMapping("/{id}/aadhar-front-image")
+    public ResponseEntity<byte[]> getAadharFrontImage(@PathVariable Integer id) {
+        byte[] image = service.getAadharFrontImage(id);
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_TYPE, MediaType.IMAGE_JPEG_VALUE)
+                .body(image);
+    }
+
+    @GetMapping("/{id}/aadhar-back-image")
+    public ResponseEntity<byte[]> getAadharBackImage(@PathVariable Integer id) {
+        byte[] image = service.getAadharBackImage(id);
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_TYPE, MediaType.IMAGE_JPEG_VALUE)
+                .body(image);
     }
 }

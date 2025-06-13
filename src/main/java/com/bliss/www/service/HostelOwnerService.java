@@ -1,10 +1,12 @@
 package com.bliss.www.service;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.bliss.www.model.HostelOwner;
 import com.bliss.www.repository.HostelOwnerRepository;
@@ -43,5 +45,36 @@ public class HostelOwnerService {
 
     public void deleteOwner(Integer id) {
         repository.deleteById(id);
+    }
+    
+    public HostelOwner uploadImages(Integer id, MultipartFile profileImage,
+                                    MultipartFile aadharFrontImage,
+                                    MultipartFile aadharBackImage) throws IOException {
+        HostelOwner owner = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("HostelOwner not found with ID: " + id));
+
+        if (profileImage != null) owner.setProfileImage(profileImage.getBytes());
+        if (aadharFrontImage != null) owner.setAadharFrontImage(aadharFrontImage.getBytes());
+        if (aadharBackImage != null) owner.setAadharBackImage(aadharBackImage.getBytes());
+
+        return repository.save(owner);
+    }
+
+    public byte[] getProfileImage(Integer id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("HostelOwner not found"))
+                .getProfileImage();
+    }
+
+    public byte[] getAadharFrontImage(Integer id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("HostelOwner not found"))
+                .getAadharFrontImage();
+    }
+
+    public byte[] getAadharBackImage(Integer id) {
+        return repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("HostelOwner not found"))
+                .getAadharBackImage();
     }
 }

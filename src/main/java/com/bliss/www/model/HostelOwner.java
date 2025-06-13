@@ -5,6 +5,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 import lombok.Data;
 
@@ -43,4 +44,16 @@ public class HostelOwner {
 
     // Getters and Setters
     // (Omitted for brevity, you can use Lombok to simplify)
+    
+    @Lob
+    @Column(name = "profile_image")
+    private byte[] profileImage;
+
+    @Lob
+    @Column(name = "aadhar_front_image")
+    private byte[] aadharFrontImage;
+
+    @Lob
+    @Column(name = "aadhar_back_image")
+    private byte[] aadharBackImage;
 }
