@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.bliss.www.model.Application;
+import com.bliss.www.model.Image;
 import com.bliss.www.repository.ApplicationRepository;
 
 @Service
@@ -48,6 +49,11 @@ public class ApplicationService {
     public List<Application> getAllApplications() {
         return applicationRepository.findAllByOrderByIdAsc();
     }
+    
+    public List<Application> findByHostelname(String hostelname) {
+        return applicationRepository.findByHostelname(hostelname);
+    }
+
 
     public Optional<Application> getApplicationById(Long id) {
         return applicationRepository.findById(id);
@@ -92,9 +98,7 @@ public class ApplicationService {
         return null; // Return null if the application does not exist
     }
      
-//    public List<Application> getVacatedApplications() {
-//        return applicationRepository.findByVacatedFromHostel("true");
-//    }
+ 
     public Application loginByUsernameAndPassword(String username, String password) {
         Application user = applicationRepository.findByUsername(username);
         if (user != null && user.getPassword().equals(password)) {
@@ -114,9 +118,6 @@ public class ApplicationService {
     public boolean doesUsernameExist(String username) {
         return applicationRepository.existsByUsername(username);
     }
-//    public List<Application> getRoomsByHostelName(String hostelname) {
-//        return applicationRepository.findByHostelnameOrderByIdAsc(hostelname);
-//    }
     
     public List<Application> getRoomsByHostelName(String hostelname) {
         return applicationRepository.findByHostelnameOrderByIdAsc(hostelname);
@@ -126,10 +127,7 @@ public class ApplicationService {
     public List<Application> getApplicationsByHostelName(String hostelname) {
 		// TODO Auto-generated method stub
 		return applicationRepository.findByHostelname(hostelname);
-	}
-//    public List<Application> getVacatedApplicationsByHostelName(String hostelname) {
-//        return applicationRepository.findByHostelnameAndVacatedFromHostelOrderByIdAsc(hostelname, "true");
-//    }   
+	}   
     
     public List<Application> getVacatedApplicationsByHostelName(String hostelname) {
         return applicationRepository.findByHostelnameAndVacatedFromHostelOrderByIdAsc(hostelname, "true");
@@ -152,6 +150,23 @@ public class ApplicationService {
         return applicationRepository.findByDidIsNotNull();
     }
   
+    public Application saveApplication1(Application application) {
+        // Extract image if available
+        Image image = application.getImage();
 
+        // Set both sides of the relationship
+        if (image != null) {
+            image.setApplication(application);   // Connect Image to Application
+            application.setImage(image);         // Connect Application to Image
+        }
+
+        // Save Application (which also saves Image due to CascadeType.ALL)
+        return applicationRepository.save(application);
+    }
+    
+    public List<Application> getApplicationsByHostelname(String hostelname) {
+        return applicationRepository.findByHostelname(hostelname);
+    }
+     
      
      }

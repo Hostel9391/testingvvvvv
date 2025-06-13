@@ -36,7 +36,7 @@ public class ImageController {
     @Autowired
     private ImageService imageService;
 
-    // Upload three images for the same entity
+     //Upload three images for the same entity
     @PostMapping("/upload")
     public ResponseEntity<String> uploadImages(
             @RequestParam(value = "id", required = false) Long id,
@@ -113,9 +113,5 @@ public class ImageController {
                 .body("Image deletion failed: " + e.getMessage());
         }
     }
-    @PostMapping("/addname")
-    public Image addName(@RequestBody  Image image) {
-        return imageService.addName(image);
-    }
-
+    
 }

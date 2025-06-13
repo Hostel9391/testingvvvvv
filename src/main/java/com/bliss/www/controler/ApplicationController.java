@@ -42,16 +42,11 @@ public class ApplicationController  {
         Application savedApplication = applicationService.saveApplication(application);
         return ResponseEntity.ok(savedApplication);
     }
-
-    @GetMapping("/by-hostel")
-    public ResponseEntity<List<Application>> getApplicationsByHostelName(@RequestParam String hostelName) {
-        List<Application> applications = applicationService.getApplicationsByHostelName(hostelName);
-        return ResponseEntity.ok(applications);
+    
+    @GetMapping("/by-hostel/{hostelname}")
+    public List<Application> getApplicationsByHostelName(@PathVariable String hostelname) {
+        return applicationService.getApplicationsByHostelName(hostelname);
     }
-//    @GetMapping("/getapplication")
-//    public List<Application> getRoomsByHostelName(@RequestParam String hostelname) {
-//        return applicationService.getRoomsByHostelName(hostelname);
-//    }
 
     @GetMapping("/getapplication")
     public List<Application> getRoomsByHostelName(@RequestParam String hostelname) {
@@ -94,10 +89,6 @@ public class ApplicationController  {
         }
     }
      
-//    @GetMapping("/vacate/{hostelName}")
-//    public List<Application> getVacatedApplicationsByHostelName(@PathVariable String hostelName) {
-//        return applicationService.getVacatedApplicationsByHostelName(hostelName);
-//    }
 
     @GetMapping("/vacate/{hostelName}")
     public List<Application> getVacatedApplicationsByHostelName(@PathVariable String hostelName) {
@@ -155,8 +146,28 @@ public class ApplicationController  {
         List<Application> applications = applicationService.findByDidIsNotNull();
         return ResponseEntity.ok(applications);
     }
+    
+    @PostMapping("/addapplications")
+    public ResponseEntity<Application> createApplication1(@RequestBody Application application) {
+        
+        // Link both sides of the relationship
+        if (application.getImage() != null) {
+            application.getImage().setApplication(application); // ✅ Important
+        }
+
+        Application savedApplication = applicationService.saveApplication(application);
+        return ResponseEntity.ok(savedApplication);
+    }
      
     
+    @GetMapping("/hi/{applicationId}")
+    public Optional<com.bliss.www.model.Application> getApplicationData(@PathVariable Long applicationId) {
+        return applicationService.getApplicationById(applicationId);
+    }
     
+    @GetMapping("/applications/{hostelname}")
+    public List<Application> getApplicationsByHostelname(@PathVariable String hostelname) {
+        return applicationService.getApplicationsByHostelname(hostelname);
+    }
      
 }
