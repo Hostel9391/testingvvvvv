@@ -26,8 +26,8 @@ public class OtpController {
 
     @PostMapping("/verify")
     public ResponseEntity<String> verifyOtp(@RequestParam String email, @RequestParam String code) {
-        boolean valid = otpService.verifyOtp(email, code);
-        if (valid) {
+        boolean isValid = otpService.verifyOtp(email, code);
+        if (isValid) {
             return ResponseEntity.ok("OTP verified successfully");
         } else {
             return ResponseEntity.status(400).body("Invalid or expired OTP");
