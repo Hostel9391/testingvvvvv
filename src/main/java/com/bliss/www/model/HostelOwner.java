@@ -10,7 +10,7 @@ import jakarta.persistence.Table;
 import lombok.Data;
 
 @Entity
-@Table(name = "hostel_owner")
+@Table(name = "hostel_owner_table")
 @Data
 public class HostelOwner {
 
@@ -27,13 +27,13 @@ public class HostelOwner {
     @Column(name = "phone_number")
     private Long phoneNumber;
 
-    @Column(name = "email", length = 100, unique = true)
+    @Column(name = "email", length = 100)
     private String email;
 
     @Column(name = "permanent_address", columnDefinition = "TEXT")
     private String permanentAddress;
 
-    @Column(name = "username", length = 100, unique = true)
+    @Column(name = "username", unique = true)
     private String username;
 
     @Column(name = "password", length = 100)
@@ -42,9 +42,8 @@ public class HostelOwner {
     @Column(name = "is_deleted")
     private Boolean isDeleted = false;
 
-    // Getters and Setters
-    // (Omitted for brevity, you can use Lombok to simplify)
-    
+    private String role;
+
     @Lob
     @Column(name = "profile_image")
     private byte[] profileImage;

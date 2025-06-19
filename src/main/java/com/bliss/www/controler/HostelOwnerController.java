@@ -1,5 +1,6 @@
 package com.bliss.www.controler;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
@@ -7,7 +8,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.bliss.www.model.HostelOwner;
@@ -20,9 +29,25 @@ public class HostelOwnerController {
     @Autowired
     private HostelOwnerService service;
 
-    @PostMapping
-    public HostelOwner createOwner(@RequestBody HostelOwner owner) {
-        return service.createOwner(owner);
+    @PostMapping("/upload-owner")
+    public HostelOwner uploadOwnerWithImages(
+            @RequestParam String firstName,
+            @RequestParam String lastName,
+            @RequestParam Long phoneNumber,
+            @RequestParam String email,
+            @RequestParam String permanentAddress,
+            @RequestParam String username,
+            @RequestParam String password,
+            @RequestParam String role,
+            @RequestParam(required = false) MultipartFile profileImage,
+            @RequestParam(required = false) MultipartFile aadharFrontImage,
+            @RequestParam(required = false) MultipartFile aadharBackImage
+    ) throws IOException {
+        return service.saveOwnerWithImages(
+                firstName, lastName, phoneNumber, email, permanentAddress,
+                username, password, role,
+                profileImage, aadharFrontImage, aadharBackImage
+        );
     }
 
     @GetMapping("/getAll")
@@ -43,16 +68,6 @@ public class HostelOwnerController {
     @DeleteMapping("/{id}")
     public void deleteOwner(@PathVariable Integer id) {
         service.deleteOwner(id);
-    }
-
-    @PostMapping("/{id}/upload-images")
-    public HostelOwner uploadImages(
-            @PathVariable Integer id,
-            @RequestParam(required = false) MultipartFile profileImage,
-            @RequestParam(required = false) MultipartFile aadharFrontImage,
-            @RequestParam(required = false) MultipartFile aadharBackImage
-    ) throws Exception {
-        return service.uploadImages(id, profileImage, aadharFrontImage, aadharBackImage);
     }
 
     @GetMapping("/{id}/profile-image")
@@ -77,5 +92,19 @@ public class HostelOwnerController {
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_TYPE, MediaType.IMAGE_JPEG_VALUE)
                 .body(image);
+    }
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestParam String username, @RequestParam String password) {
+        try {
+            Optional<HostelOwner> owner = service.login(username, password);
+            if (owner.isPresent()) {
+                return ResponseEntity.ok(owner.get());
+            } else {
+                return ResponseEntity.status(401).body("Invalid username, password, or role not authorized");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body("Internal server error");
+        }
     }
 }
