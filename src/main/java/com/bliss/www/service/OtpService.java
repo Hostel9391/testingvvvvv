@@ -23,7 +23,7 @@ public class OtpService {
     // Generate 6-digit OTP
     private String generateOtp() {
         Random random = new Random();
-        int number = 100000 + random.nextInt(900000);
+        int number = 100000 + random.nextInt(900000); // ensures 6 digits
         return String.valueOf(number);
     }
 
@@ -31,11 +31,15 @@ public class OtpService {
         String otpCode = generateOtp();
         LocalDateTime expiryTime = LocalDateTime.now().plusMinutes(5);
 
-        // Save OTP
-        Otp otp = new Otp(email, otpCode, expiryTime);
+        // Update or create OTP
+        Otp otp = otpRepository.findByEmail(email).orElse(new Otp());
+        otp.setEmail(email);
+        otp.setCode(otpCode);
+        otp.setExpiryTime(expiryTime);
+
         otpRepository.save(otp);
 
-        // Send OTP via email
+        // Send email
         SimpleMailMessage message = new SimpleMailMessage();
         message.setTo(email);
         message.setSubject("Your OTP Code");
@@ -48,7 +52,4 @@ public class OtpService {
                 .filter(otp -> otp.getExpiryTime().isAfter(LocalDateTime.now()))
                 .isPresent();
     }
-
-	 
 }
-
