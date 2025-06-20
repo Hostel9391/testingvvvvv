@@ -12,4 +12,6 @@ public interface HostelOwnerRepository extends JpaRepository<HostelOwner, Intege
     boolean existsByUsername(String username);
 
 	Optional<HostelOwner> findByUsernameAndPasswordAndIsDeletedFalse(String username, String password);
+	Optional<HostelOwner> findByEmail(String email);
+	 
 }
