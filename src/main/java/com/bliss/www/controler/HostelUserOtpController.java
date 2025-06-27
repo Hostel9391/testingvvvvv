@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.bliss.www.service.HostelUserOtpService;
 
-@CrossOrigin(origins = "https://hostelmobileapp.netlify.app/")
+@CrossOrigin(origins = "https://hostelmobileuserapp.netlify.app/")
 @RestController
 @RequestMapping("/api/hosteluserotp")
 public class HostelUserOtpController {
