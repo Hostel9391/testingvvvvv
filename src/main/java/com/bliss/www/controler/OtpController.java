@@ -20,19 +20,14 @@ public class OtpController {
 
     @PostMapping("/send")
     public ResponseEntity<String> sendOtp(@RequestParam String email) {
-        String result = otpService.generateAndSendOtp(email);
-        if ("OTP sent successfully".equals(result)) {
-            return ResponseEntity.ok(result);  // status 200
-        } else {
-            return ResponseEntity.status(400).body(result);  // status 400 with message
-        }
+        otpService.generateAndSendOtp(email);
+        return ResponseEntity.ok("OTP sent to " + email);
     }
-
 
     @PostMapping("/verify")
     public ResponseEntity<String> verifyOtp(@RequestParam String email, @RequestParam String code) {
-        boolean isValid = otpService.verifyOtp(email, code);
-        if (isValid) {
+        boolean valid = otpService.verifyOtp(email, code);
+        if (valid) {
             return ResponseEntity.ok("OTP verified successfully");
         } else {
             return ResponseEntity.status(400).body("Invalid or expired OTP");

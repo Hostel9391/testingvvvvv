@@ -10,7 +10,7 @@ import jakarta.persistence.Table;
 import lombok.Data;
 
 @Entity
-@Table(name = "hostel_owner_table")
+@Table(name = "hostel_owner_table_1")
 @Data
 public class HostelOwner {
 
