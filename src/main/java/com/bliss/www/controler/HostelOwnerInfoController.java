@@ -3,10 +3,12 @@ package com.bliss.www.controler;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -15,29 +17,46 @@ import com.bliss.www.model.HostelOwnerInfo;
 import com.bliss.www.service.HostelOwnerInfoService;
 
 @RestController
-@RequestMapping("/api/hostelsowner")
+@RequestMapping("/api/hostel-owner-info")
 public class HostelOwnerInfoController {
 
     @Autowired
     private HostelOwnerInfoService service;
 
     @PostMapping
-    public HostelOwnerInfo createHostel(@RequestBody HostelOwnerInfo hostel) {
-        return service.saveHostel(hostel);
+    public ResponseEntity<HostelOwnerInfo> create(@RequestBody HostelOwnerInfo info) {
+        return ResponseEntity.ok(service.save(info));
     }
 
     @GetMapping
-    public List<HostelOwnerInfo> getAllHostels() {
-        return service.getAllHostels();
+    public ResponseEntity<List<HostelOwnerInfo>> getAll() {
+        return ResponseEntity.ok(service.getAll());
     }
 
     @GetMapping("/{id}")
-    public HostelOwnerInfo getHostelById(@PathVariable Integer id) {
-        return service.getHostelById(id);
+    public ResponseEntity<HostelOwnerInfo> getById(@PathVariable Integer id) {
+        return service.getById(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @GetMapping("/owner/{hostelOwnerId}")
+    public ResponseEntity<List<HostelOwnerInfo>> getByHostelOwnerId(@PathVariable Integer hostelOwnerId) {
+        return ResponseEntity.ok(service.getByHostelOwnerId(hostelOwnerId));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<HostelOwnerInfo> update(@PathVariable Integer id, @RequestBody HostelOwnerInfo updatedInfo) {
+        try {
+            return ResponseEntity.ok(service.update(id, updatedInfo));
+        } catch (RuntimeException ex) {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @DeleteMapping("/{id}")
-    public void deleteHostel(@PathVariable Integer id) {
-        service.deleteHostel(id);
+    public ResponseEntity<Void> delete(@PathVariable Integer id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }

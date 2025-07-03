@@ -6,15 +6,11 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
 @Entity
 @Table(name = "hostelowner_info")
 @Data
-@NoArgsConstructor
-@AllArgsConstructor
 public class HostelOwnerInfo {
 
     @Id
@@ -35,7 +31,19 @@ public class HostelOwnerInfo {
 
     @Column(length = 100)
     private String location;
+    
+    @Column(length = 100)
+    private String city;
 
     @Column(name = "is_deleted")
     private Boolean isDeleted = false;
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
 }

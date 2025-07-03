@@ -21,7 +21,7 @@ import org.springframework.web.multipart.MultipartFile;
 import com.bliss.www.model.HostelUser;
 import com.bliss.www.service.HostelUserService;
 
-@CrossOrigin(origins = "https://hostelmobileapp.netlify.app/")
+@CrossOrigin(origins = "https://hostelmobileuserapp.netlify.app/")
 @RestController
 @RequestMapping("/api/hostelusers")
 public class HostelUserController {
