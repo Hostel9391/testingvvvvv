@@ -3,7 +3,6 @@ package com.bliss.www.controler;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.ComponentScan;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -23,7 +22,6 @@ import com.bliss.www.service.HostelImagesService;
 @RestController
 @RequestMapping("/api/images")
 @CrossOrigin(origins = "https://hostelmobileapp.netlify.app/")
-@ComponentScan(basePackages = {"com.bliss.www.controller", "com.bliss.www.service"})
 public class HostelImagesController {
 
     @Autowired

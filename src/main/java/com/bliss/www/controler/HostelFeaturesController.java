@@ -2,7 +2,6 @@ package com.bliss.www.controler;
 
 import java.util.List;
 
-import org.springframework.context.annotation.ComponentScan;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -19,7 +18,6 @@ import com.bliss.www.service.HostelFeaturesService;
 @RestController
 @RequestMapping("/api/hostel-features")
 @CrossOrigin(origins = "https://hostelmobileapp.netlify.app/")
-@ComponentScan(basePackages = {"com.bliss.www.controller", "com.bliss.www.service"})
 public class HostelFeaturesController {
 
     private final HostelFeaturesService service;
