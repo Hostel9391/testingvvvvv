@@ -42,4 +42,11 @@ public class AddNewHostels implements Serializable {
 
     @Column(name = "hostel_type")
     private String hostelType;
+    
+    @Column(name = "hostel_googleMapAddress")
+    private String googleMapAddress;
+    
+     
+    	
+    
 }

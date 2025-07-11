@@ -17,6 +17,8 @@ public class HostelUserService {
 
     @Autowired
     private HostelUserRepository hostelUserRepository;
+    
+    
 
     public HostelUser saveHostelUserWithImages(
             int hostelId, String dateOfJoining, String roomNumber, String firstName, String lastName,
@@ -96,6 +98,10 @@ public class HostelUserService {
 
     public Optional<HostelUser> getHostelUserById(Long id) {
         return hostelUserRepository.findById(id);
+    }
+    
+    public List<HostelUser> getUsersByHostelId(int hostelId) {
+        return hostelUserRepository.findByHostelId(hostelId);
     }
 
     public HostelUser updateHostelUser(Long id, HostelUser updatedUser) {

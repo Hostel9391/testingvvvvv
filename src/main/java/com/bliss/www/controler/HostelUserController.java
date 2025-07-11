@@ -79,6 +79,10 @@ public class HostelUserController {
     public Optional<HostelUser> getHostelUserById(@PathVariable Long id) {
         return hostelUserService.getHostelUserById(id);
     }
+    @GetMapping("/by-hostel/{hostelId}")
+    public List<HostelUser> getUsersByHostelId(@PathVariable int hostelId) {
+        return hostelUserService.getUsersByHostelId(hostelId);
+    }
 
     @PutMapping("/{id}")
     public HostelUser updateHostelUser(@PathVariable Long id, @RequestBody HostelUser updatedUser) {

@@ -46,11 +46,30 @@ public class AddNewHostelsService {
             existing.setCity(updatedHostel.getCity());
             existing.setLocation(updatedHostel.getLocation());
             existing.setOwnerId(updatedHostel.getOwnerId());
+            existing.setGoogleMapAddress(updatedHostel.getGoogleMapAddress());
             if (updatedHostel.getHostelProfileImage() != null && updatedHostel.getHostelProfileImage().length > 0) {
                 existing.setHostelProfileImage(updatedHostel.getHostelProfileImage());
             }
             return hostelRepo.save(existing);
         });
+    }
+    
+    @Transactional
+    public Optional<AddNewHostels> updateHostelDescriptionByOwnerId(int ownerId, String newDescription) {
+        return hostelRepo.findByOwnerId(ownerId).stream().findFirst().map(existing -> {
+            existing.setHostelDescription(newDescription);
+            return hostelRepo.save(existing);
+        });
+    }
+    @Transactional
+    public Optional<AddNewHostels> updateHostelImageById(Long id, byte[] imageBytes) {
+        return hostelRepo.findById(id).map(existingHostel -> {
+            existingHostel.setHostelProfileImage(imageBytes);
+            return hostelRepo.save(existingHostel);
+        });
+    }
+    public boolean updateGoogleMapAddressById(Long id, String newAddress) {
+        return hostelRepo.updateGoogleMapAddressById(id, newAddress) > 0;
     }
 
     @Transactional

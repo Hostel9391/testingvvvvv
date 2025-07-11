@@ -59,4 +59,6 @@ public class HostelUser {
     @Lob
     @Column(name = "aadhar_back_image")
     private byte[] aadharBackImage;
+    
+    
 }
