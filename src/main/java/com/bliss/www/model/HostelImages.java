@@ -8,7 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "hostel_image_Table")
+@Table(name = "hostel_image_Tables")
 public class HostelImages {
 
     @Id
@@ -19,7 +19,10 @@ public class HostelImages {
 
     @Column(columnDefinition = "TEXT") // Can store long base64 strings
     private String image;
-
+    
+    @Column(name = "label")
+    private String label;
+    
     public HostelImages() {}
 
     public HostelImages(Integer hostelid, String image) {
@@ -46,4 +49,13 @@ public class HostelImages {
     public void setImage(String image) {
         this.image = image;
     }
+    
+    public String getLabel() {
+        return label;
+    }
+
+    public void setLabel(String label) {
+        this.label = label;
+    }
+
 }

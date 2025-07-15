@@ -13,6 +13,7 @@ public class AddNewHostelsDTO {
     private String location;
     private String city;
     private String hostelType;
+    private String googleMapAddress;
     private String hostelProfileImageBase64;
 
     public AddNewHostelsDTO(AddNewHostels hostel) {
@@ -25,6 +26,8 @@ public class AddNewHostelsDTO {
             this.location = hostel.getLocation();
             this.city = hostel.getCity();
             this.hostelType = hostel.getHostelType();
+            this.googleMapAddress = hostel.getGoogleMapAddress();
+
 
             if (hostel.getHostelProfileImage() != null && hostel.getHostelProfileImage().length > 0) {
                 this.hostelProfileImageBase64 = Base64.getEncoder().encodeToString(hostel.getHostelProfileImage());
@@ -98,6 +101,14 @@ public class AddNewHostelsDTO {
 
     public void setHostelType(String hostelType) {
         this.hostelType = hostelType;
+    }
+    
+    public String getGoogleMapAddress() {
+        return googleMapAddress;
+    }
+
+    public void setGoogleMapAddress(String googleMapAddress) {
+        this.googleMapAddress = googleMapAddress;
     }
 
     public String getHostelProfileImageBase64() {

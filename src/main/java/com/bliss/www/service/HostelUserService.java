@@ -6,7 +6,6 @@ import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.bliss.www.model.HostelUser;
@@ -17,17 +16,14 @@ public class HostelUserService {
 
     @Autowired
     private HostelUserRepository hostelUserRepository;
-    
-    
 
-    public HostelUser saveHostelUserWithImages(
-            int hostelId, String dateOfJoining, String roomNumber, String firstName, String lastName,
+    public HostelUser saveHostelUser(
+            int hostelId, String dateOfJoining, int roomNumber, String firstName, String lastName,
             String dateOfBirth, Integer age, String aadhaarNumber, String address, String candidateMobileNumber,
-            String parentMobileNumber, String purposeOfJoining, Boolean vehicle, String vehicleNumber,
-            Boolean termsConditions, String nextFeeDate, String paymentCompleted, String feeAmount,
-            String vacatedFromHostel, String role, String username, String email, String password,
-            String hostelname, String createdDate, String did, MultipartFile profileImage,
-            MultipartFile aadharFrontImage, MultipartFile aadharBackImage
+            String parentMobileNumber, String purposeOfJoining, String vehicleNumber, String nextFeeDate,
+            String paymentCompleted, String feeAmount, String email, String password, String hostelname,
+            String createdDate, Boolean vehicle, Boolean termsConditions,
+            MultipartFile profileImage, MultipartFile aadharFrontImage, MultipartFile aadharBackImage
     ) throws IOException {
 
         HostelUser hostelUser = new HostelUser();
@@ -43,21 +39,20 @@ public class HostelUserService {
         hostelUser.setCandidateMobileNumber(candidateMobileNumber);
         hostelUser.setParentMobileNumber(parentMobileNumber);
         hostelUser.setPurposeOfJoining(purposeOfJoining);
-        hostelUser.setVehicle(vehicle);
         hostelUser.setVehicleNumber(vehicleNumber);
-        hostelUser.setTermsConditions(termsConditions);
         hostelUser.setNextFeeDate(nextFeeDate);
         hostelUser.setPaymentCompleted(paymentCompleted);
         hostelUser.setFeeAmount(feeAmount);
-        hostelUser.setVacatedFromHostel(vacatedFromHostel);
-        hostelUser.setRole(role);
-        hostelUser.setUsername(username);
         hostelUser.setEmail(email);
         hostelUser.setPassword(password);
         hostelUser.setHostelname(hostelname);
         hostelUser.setCreatedDate(createdDate);
-        hostelUser.setDid(did);
+        hostelUser.setVehicle(vehicle);
+        hostelUser.setTermsConditions(termsConditions);
+        hostelUser.setIsVacated(false);
+        hostelUser.setIsApproved(false);
 
+        // Store raw image bytes without encryption
         if (profileImage != null && !profileImage.isEmpty()) {
             hostelUser.setProfileImage(profileImage.getBytes());
         }
@@ -71,23 +66,22 @@ public class HostelUserService {
         return hostelUserRepository.save(hostelUser);
     }
 
-    public List<HostelUser> getAllHostelUsers1() {
-        return hostelUserRepository.findAll();
-    }
+    public HostelUser updateHostelUserImages(Long userId, MultipartFile aadharFrontImage, MultipartFile aadharBackImage, MultipartFile profileImage) throws IOException {
+        HostelUser user = hostelUserRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
-    public Optional<HostelUser> getHostelUserById1(Long id) {
-        return hostelUserRepository.findById(id);
-    }
+        // Update images directly without encryption
+        if (aadharFrontImage != null && !aadharFrontImage.isEmpty()) {
+            user.setAadharFrontImage(aadharFrontImage.getBytes());
+        }
+        if (aadharBackImage != null && !aadharBackImage.isEmpty()) {
+            user.setAadharBackImage(aadharBackImage.getBytes());
+        }
+        if (profileImage != null && !profileImage.isEmpty()) {
+            user.setProfileImage(profileImage.getBytes());
+        }
 
-    public HostelUser updateHostelUser1(Long id, HostelUser updatedUser) {
-        return hostelUserRepository.findById(id).map(user -> {
-            updatedUser.setId(id);
-            return hostelUserRepository.save(updatedUser);
-        }).orElseThrow(() -> new RuntimeException("HostelUser not found with ID: " + id));
-    }
-
-    public void deleteHostelUser1(Long id) {
-        hostelUserRepository.deleteById(id);
+        return hostelUserRepository.save(user);
     }
 
 
@@ -99,10 +93,14 @@ public class HostelUserService {
     public Optional<HostelUser> getHostelUserById(Long id) {
         return hostelUserRepository.findById(id);
     }
-    
+
     public List<HostelUser> getUsersByHostelId(int hostelId) {
         return hostelUserRepository.findByHostelId(hostelId);
     }
+    public List<HostelUser> getApprovedNonVacatedUsersByHostelId(int hostelId) {
+        return hostelUserRepository.findByHostelIdAndIsVacatedFalseAndIsApprovedTrue(hostelId);
+    }
+
 
     public HostelUser updateHostelUser(Long id, HostelUser updatedUser) {
         return hostelUserRepository.findById(id).map(user -> {
@@ -115,15 +113,11 @@ public class HostelUserService {
         hostelUserRepository.deleteById(id);
     }
     
-    @Transactional(readOnly = true)
-    public Optional<HostelUser> login(String username, String password) {
-        Optional<HostelUser> userOpt = hostelUserRepository.findByUsernameAndPassword(username, password);
-        if (userOpt.isPresent()) {
-            HostelUser  user = userOpt.get();
-            if ("2".equals(user.getRole())) {
-                return Optional.of(user);
-            }
-        }
-        return Optional.empty();
+    public List<HostelUser> getVacatedUsersByHostelId(int hostelId) {
+        return hostelUserRepository.findByHostelIdAndIsVacatedTrue(hostelId);
+    }
+    
+    public List<HostelUser> getUnapprovedUsersByHostelId(int hostelId) {
+        return hostelUserRepository.findByHostelIdAndIsApprovedFalse(hostelId);
     }
 }

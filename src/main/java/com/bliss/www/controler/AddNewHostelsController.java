@@ -35,7 +35,7 @@ public class AddNewHostelsController {
     @Autowired
     private AddNewHostelsService hostelService;
 
-    // Create hostel with image upload
+ // Create hostel with image upload
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<AddNewHostels> createHostel(
             @ModelAttribute AddNewHostels hostel,
@@ -134,6 +134,18 @@ public class AddNewHostelsController {
         } else {
             return ResponseEntity.notFound().build();
         }
+    }
+    
+    @PutMapping("/{id}/description")
+    public ResponseEntity<AddNewHostels> updateHostelDescriptionById(
+            @PathVariable Long id,
+            @RequestBody Map<String, String> request) {
+
+        String newDescription = request.get("hostelDescription");
+
+        return hostelService.updateHostelDescriptionById(id, newDescription)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 
     // Delete hostel

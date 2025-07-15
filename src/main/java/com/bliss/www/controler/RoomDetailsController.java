@@ -39,6 +39,11 @@ public class RoomDetailsController {
     public RoomDetails createRoom(@RequestBody RoomDetails roomDetails) {
         return service.createRoom(roomDetails);
     }
+    
+    @GetMapping("/hostel/{hostelId}")
+    public List<RoomDetails> getRoomsByHostelId(@PathVariable Integer hostelId) {
+        return service.getRoomsByHostelId(hostelId);
+    }
 
     @PutMapping("/{id}")
     public ResponseEntity<RoomDetails> updateRoom(@PathVariable Integer id, @RequestBody RoomDetails roomDetails) {

@@ -30,7 +30,7 @@ public class AddNewHostels implements Serializable {
     @Column(name = "hostel_name", nullable = false)
     private String hostelName;
 
-    @Column(name = "hostel_description")
+    @Column(name = "hostel_description", columnDefinition = "TEXT")
     private String hostelDescription;
 
     @Column(name = "hostel_address")

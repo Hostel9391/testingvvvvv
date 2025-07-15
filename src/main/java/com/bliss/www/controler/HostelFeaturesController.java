@@ -26,9 +26,18 @@ public class HostelFeaturesController {
         this.service = service;
     }
 
+    // ✅ This method creates or updates based on hostelId
     @PostMapping
-    public HostelFeatures create(@RequestBody HostelFeatures features) {
-        return service.create(features);
+    public HostelFeatures createOrUpdate(@RequestBody HostelFeatures features) {
+        List<HostelFeatures> existingList = service.getByHostelId(features.getHostelId());
+
+        if (existingList != null && !existingList.isEmpty()) {
+            // Assumes one feature per hostelId — pick the first one
+            HostelFeatures existing = existingList.get(0);
+            return service.update(existing.getId(), features);
+        } else {
+            return service.create(features);
+        }
     }
 
     @GetMapping

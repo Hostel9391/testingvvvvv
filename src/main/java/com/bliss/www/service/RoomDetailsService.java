@@ -26,6 +26,11 @@ public class RoomDetailsService {
     public RoomDetails createRoom(RoomDetails roomDetails) {
         return repository.save(roomDetails);
     }
+    
+    public List<RoomDetails> getRoomsByHostelId(Integer hostelId) {
+        return repository.findByHostelId(hostelId);
+    }
+
 
     public RoomDetails updateRoom(Integer id, RoomDetails updatedRoom) {
         Optional<RoomDetails> optionalRoom = repository.findById(id);

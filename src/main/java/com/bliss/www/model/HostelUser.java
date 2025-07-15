@@ -12,7 +12,7 @@ import lombok.Data;
 
 @Entity
 @Data
-@Table(name = "hostel_user_table")
+@Table(name = "Hostel_User_Images_table")
 public class HostelUser {
 
     @Id
@@ -22,7 +22,7 @@ public class HostelUser {
 
     private int hostelId;
     private String dateOfJoining;
-    private String roomNumber;
+    private int roomNumber;
     private String firstName;
     private String lastName;
     private String dateOfBirth;
@@ -32,33 +32,42 @@ public class HostelUser {
     private String candidateMobileNumber;
     private String parentMobileNumber;
     private String purposeOfJoining;
-    private Boolean vehicle;
     private String vehicleNumber;
-    private Boolean termsConditions;
     private String nextFeeDate;
     private String paymentCompleted;
     private String feeAmount;
-    private String vacatedFromHostel = "false";
-    private String role;
-    private String username;
     private String email;
     private String password;
     private String hostelname;
     private String createdDate;
-    private String did;
-    
+    private Boolean vehicle;
+    private Boolean termsConditions;
+    private Boolean isVacated = false;
+    private Boolean isApproved = false;
+
+    public Boolean getIsVacated() {
+        return isVacated;
+    }
+
+    public void setIsVacated(Boolean isVacated) {
+        this.isVacated = isVacated;
+    }
+
+    public Boolean getIsApproved() {
+        return isApproved;
+    }
+
+    public void setIsApproved(Boolean isApproved) {
+        this.isApproved = isApproved;
+    }
 
     @Lob
     @Column(name = "profile_image")
     private byte[] profileImage;
 
     @Lob
-    @Column(name = "aadhar_front_image")
     private byte[] aadharFrontImage;
 
     @Lob
-    @Column(name = "aadhar_back_image")
     private byte[] aadharBackImage;
-    
-    
 }

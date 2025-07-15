@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,19 +20,19 @@ import org.springframework.web.multipart.MultipartFile;
 import com.bliss.www.model.HostelUser;
 import com.bliss.www.service.HostelUserService;
 
-@CrossOrigin(origins = "https://hostelmobileuserapp.netlify.app/")
 @RestController
+@CrossOrigin(origins = "https://hostelmobileuserapp.netlify.app/")
 @RequestMapping("/api/hostelusers")
 public class HostelUserController {
 
     @Autowired
     private HostelUserService hostelUserService;
 
-    @PostMapping("/upload-hostelUser")
-    public HostelUser uploadHostelUserWithImages(
+    @PostMapping("/upload")
+    public HostelUser uploadHostelUser(
             @RequestParam int hostelId,
             @RequestParam String dateOfJoining,
-            @RequestParam String roomNumber,
+            @RequestParam int roomNumber,
             @RequestParam String firstName,
             @RequestParam String lastName,
             @RequestParam String dateOfBirth,
@@ -43,32 +42,29 @@ public class HostelUserController {
             @RequestParam String candidateMobileNumber,
             @RequestParam String parentMobileNumber,
             @RequestParam String purposeOfJoining,
-            @RequestParam Boolean vehicle,
             @RequestParam String vehicleNumber,
-            @RequestParam Boolean termsConditions,
             @RequestParam String nextFeeDate,
             @RequestParam String paymentCompleted,
             @RequestParam String feeAmount,
-            @RequestParam String vacatedFromHostel,
-            @RequestParam String role,
-            @RequestParam String username,
             @RequestParam String email,
             @RequestParam String password,
             @RequestParam String hostelname,
             @RequestParam String createdDate,
-            @RequestParam String did,
+            @RequestParam Boolean vehicle,
+            @RequestParam Boolean termsConditions,
             @RequestParam(required = false) MultipartFile profileImage,
             @RequestParam(required = false) MultipartFile aadharFrontImage,
             @RequestParam(required = false) MultipartFile aadharBackImage
     ) throws IOException {
-        return hostelUserService.saveHostelUserWithImages(
+        return hostelUserService.saveHostelUser(
                 hostelId, dateOfJoining, roomNumber, firstName, lastName, dateOfBirth, age,
                 aadhaarNumber, address, candidateMobileNumber, parentMobileNumber, purposeOfJoining,
-                vehicle, vehicleNumber, termsConditions, nextFeeDate, paymentCompleted, feeAmount,
-                vacatedFromHostel, role, username, email, password, hostelname, createdDate, did,
+                vehicleNumber, nextFeeDate, paymentCompleted, feeAmount, email, password,
+                hostelname, createdDate, vehicle, termsConditions,
                 profileImage, aadharFrontImage, aadharBackImage
         );
     }
+
 
     @GetMapping("/all")
     public List<HostelUser> getAllHostelUsers() {
@@ -79,9 +75,16 @@ public class HostelUserController {
     public Optional<HostelUser> getHostelUserById(@PathVariable Long id) {
         return hostelUserService.getHostelUserById(id);
     }
+
     @GetMapping("/by-hostel/{hostelId}")
     public List<HostelUser> getUsersByHostelId(@PathVariable int hostelId) {
         return hostelUserService.getUsersByHostelId(hostelId);
+    }
+    
+    //TotalHostlers....code
+    @GetMapping("/approved-nonvacated/by-hostel/{hostelId}")
+    public List<HostelUser> getApprovedNonVacatedUsersByHostelId(@PathVariable int hostelId) {
+        return hostelUserService.getApprovedNonVacatedUsersByHostelId(hostelId);
     }
 
     @PutMapping("/{id}")
@@ -95,18 +98,16 @@ public class HostelUserController {
         return "HostelUser with ID " + id + " deleted successfully.";
     }
     
-    @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestParam String username, @RequestParam String password) {
-        try {
-            Optional<HostelUser>  user = hostelUserService.login(username, password);
-            if (user.isPresent()) {
-                return ResponseEntity.ok(user.get());
-            } else {
-                return ResponseEntity.status(401).body("Invalid username, password, or role not authorized");
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            return ResponseEntity.status(500).body("Internal server error");
-        }
+    //vacated....code
+    @GetMapping("/vacated/by-hostel/{hostelId}")
+    public List<HostelUser> getVacatedUsersByHostelId(@PathVariable int hostelId) {
+        return hostelUserService.getVacatedUsersByHostelId(hostelId);
     }
+    
+    //AdmissionRequests....code
+    @GetMapping("/unapproved/by-hostel/{hostelId}")
+    public List<HostelUser> getUnapprovedUsersByHostelId(@PathVariable int hostelId) {
+        return hostelUserService.getUnapprovedUsersByHostelId(hostelId);
+    }
+    
 }

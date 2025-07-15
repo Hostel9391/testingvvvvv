@@ -71,6 +71,13 @@ public class AddNewHostelsService {
     public boolean updateGoogleMapAddressById(Long id, String newAddress) {
         return hostelRepo.updateGoogleMapAddressById(id, newAddress) > 0;
     }
+    @Transactional
+    public Optional<AddNewHostels> updateHostelDescriptionById(Long id, String newDescription) {
+        return hostelRepo.findById(id).map(existing -> {
+            existing.setHostelDescription(newDescription);
+            return hostelRepo.save(existing);
+        });
+    }
 
     @Transactional
     public void deleteHostel(Long id) {
