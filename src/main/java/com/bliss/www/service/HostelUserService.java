@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.bliss.www.dto.HostelUserUpdateDTO;
 import com.bliss.www.model.HostelUser;
 import com.bliss.www.repository.HostelUserRepository;
 
@@ -108,16 +109,62 @@ public class HostelUserService {
             return hostelUserRepository.save(updatedUser);
         }).orElseThrow(() -> new RuntimeException("HostelUser not found with ID: " + id));
     }
+    
+    public HostelUser updateHostelUser(Long id, HostelUserUpdateDTO dto) {
+        HostelUser user = hostelUserRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        // Update only allowed fields
+        user.setFirstName(dto.getFirstName());
+        user.setLastName(dto.getLastName());
+        user.setEmail(dto.getEmail());
+        user.setRoomNumber(dto.getRoomNumber());
+        user.setDateOfBirth(dto.getDateOfBirth());
+        user.setDateOfJoining(dto.getDateOfJoining());
+        user.setAge(dto.getAge());
+        user.setAadhaarNumber(dto.getAadhaarNumber());
+        user.setAddress(dto.getAddress());
+        user.setCandidateMobileNumber(dto.getCandidateMobileNumber());
+        user.setParentMobileNumber(dto.getParentMobileNumber());
+        user.setPurposeOfJoining(dto.getPurposeOfJoining());
+        user.setNextFeeDate(dto.getNextFeeDate());
+        user.setFeeAmount(dto.getFeeAmount());
+        user.setPaymentCompleted(dto.getPaymentCompleted());
+        user.setVehicleNumber(dto.getVehicleNumber());
+
+        return hostelUserRepository.save(user);
+    }
+    
+    public HostelUser updateIsApproved(Long id, Boolean isApproved) {
+        HostelUser user = hostelUserRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
+        
+        user.setIsApproved(isApproved);
+        return hostelUserRepository.save(user);
+    }
+
 
     public void deleteHostelUser(Long id) {
+        HostelUser hostelUser = hostelUserRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("User not found with id " + id));
+
+        hostelUser.setIsVacated(true);
+        hostelUserRepository.save(hostelUser);
+    }
+    
+    public void deleteHostelUserById(Long id) {
+        if (!hostelUserRepository.existsById(id)) {
+            throw new RuntimeException("Hostel user with ID " + id + " not found");
+        }
         hostelUserRepository.deleteById(id);
     }
     
+    
     public List<HostelUser> getVacatedUsersByHostelId(int hostelId) {
-        return hostelUserRepository.findByHostelIdAndIsVacatedTrue(hostelId);
+        return hostelUserRepository.findByHostelIdAndIsVacatedTrueAndIsApprovedTrue(hostelId);
     }
     
     public List<HostelUser> getUnapprovedUsersByHostelId(int hostelId) {
-        return hostelUserRepository.findByHostelIdAndIsApprovedFalse(hostelId);
+        return hostelUserRepository.findByHostelIdAndIsApprovedFalseAndIsVacatedFalse(hostelId);
     }
 }

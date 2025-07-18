@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.bliss.www.service.OtpService;
 
+import jakarta.mail.MessagingException;
+
 @CrossOrigin(origins = "https://hostelmobileapp.netlify.app/")
 @RestController
 @RequestMapping("/api/otp")
@@ -19,18 +21,30 @@ public class OtpController {
     private OtpService otpService;
 
     @PostMapping("/send")
-    public ResponseEntity<String> sendOtp(@RequestParam String email) {
-        otpService.generateAndSendOtp(email);
-        return ResponseEntity.ok("OTP sent to " + email);
+    public ResponseEntity<?> sendOtp(@RequestParam String email) {
+        try {
+            String result = otpService.sendOtpToEmail(email);
+            if (result.equals("Email already exists.")) {
+                return ResponseEntity.badRequest().body(result);
+            }
+            return ResponseEntity.ok(result);
+        } catch (MessagingException e) {
+            return ResponseEntity.status(500).body("Failed to send OTP.");
+        }
     }
 
     @PostMapping("/verify")
     public ResponseEntity<String> verifyOtp(@RequestParam String email, @RequestParam String code) {
-        boolean valid = otpService.verifyOtp(email, code);
-        if (valid) {
-            return ResponseEntity.ok("OTP verified successfully");
-        } else {
-            return ResponseEntity.status(400).body("Invalid or expired OTP");
+        String result = otpService.verifyOtp(email, code);
+
+        switch (result) {
+            case "OTP verified successfully":
+                return ResponseEntity.ok(result);
+            case "OTP expired":
+                return ResponseEntity.badRequest().body(result);
+            case "Invalid OTP":
+            default:
+                return ResponseEntity.badRequest().body("Invalid or expired OTP");
         }
     }
 }

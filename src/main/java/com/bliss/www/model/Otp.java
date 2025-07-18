@@ -15,12 +15,9 @@ public class Otp {
     private Long id;
 
     private String email;
-
     private String code;
-
     private LocalDateTime expiryTime;
 
-    // Constructors
     public Otp() {}
 
     public Otp(String email, String code, LocalDateTime expiryTime) {
@@ -29,7 +26,7 @@ public class Otp {
         this.expiryTime = expiryTime;
     }
 
-    // Getters and Setters
+    // Getters and setters
     public Long getId() {
         return id;
     }

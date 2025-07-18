@@ -8,7 +8,7 @@ import jakarta.persistence.Table;
 import lombok.Data;
 
 @Entity
-@Table(name="hostels-table")
+@Table(name="hostels_table")
 @Data
 public class Hostel {
 

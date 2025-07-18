@@ -2,9 +2,11 @@
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,11 +19,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.bliss.www.dto.HostelUserUpdateDTO;
 import com.bliss.www.model.HostelUser;
 import com.bliss.www.service.HostelUserService;
 
 @RestController
-@CrossOrigin(origins = "https://hostelmobileuserapp.netlify.app/")
+@CrossOrigin(origins = "https://hostelmobileapp.netlify.app/")
 @RequestMapping("/api/hostelusers")
 public class HostelUserController {
 
@@ -91,13 +94,41 @@ public class HostelUserController {
     public HostelUser updateHostelUser(@PathVariable Long id, @RequestBody HostelUser updatedUser) {
         return hostelUserService.updateHostelUser(id, updatedUser);
     }
+    
+    @PutMapping("/updatepage/{id}")
+    public ResponseEntity<HostelUser> updateUser(
+            @PathVariable Long id,
+            @RequestBody HostelUserUpdateDTO dto) {
+        HostelUser updatedUser = hostelUserService.updateHostelUser(id, dto);
+        return ResponseEntity.ok(updatedUser);
+    }
+    
+    @PutMapping("/{id}/approval")
+    public ResponseEntity<HostelUser> updateApprovalStatus(
+            @PathVariable Long id, 
+            @RequestBody Map<String, Boolean> approvalRequest) {
 
+        Boolean isApproved = approvalRequest.get("isApproved");
+        if (isApproved == null) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        HostelUser updatedUser = hostelUserService.updateIsApproved(id, isApproved);
+        return ResponseEntity.ok(updatedUser);
+    }
+    
+    //All candidates 
     @DeleteMapping("/{id}")
     public String deleteHostelUser(@PathVariable Long id) {
         hostelUserService.deleteHostelUser(id);
-        return "HostelUser with ID " + id + " deleted successfully.";
+        return "HostelUser with ID " + id + " marked as vacated successfully.";
     }
-    
+    //vacated,Admission
+    @DeleteMapping("/vacated/{id}")
+    public ResponseEntity<String> deleteUser(@PathVariable Long id) {
+        hostelUserService.deleteHostelUserById(id);
+        return ResponseEntity.ok("User with ID " + id + " deleted successfully.");
+    }
     //vacated....code
     @GetMapping("/vacated/by-hostel/{hostelId}")
     public List<HostelUser> getVacatedUsersByHostelId(@PathVariable int hostelId) {

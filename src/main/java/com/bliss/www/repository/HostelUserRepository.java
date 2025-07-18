@@ -11,7 +11,7 @@ import com.bliss.www.model.HostelUser;
 public interface HostelUserRepository extends JpaRepository<HostelUser, Long> {
     List<HostelUser> findByHostelId(int hostelId);
     List<HostelUser> findByHostelIdAndIsVacatedFalseAndIsApprovedTrue(int hostelId);
-    List<HostelUser> findByHostelIdAndIsVacatedTrue(int hostelId);
-    List<HostelUser> findByHostelIdAndIsApprovedFalse(int hostelId);
+    List<HostelUser> findByHostelIdAndIsVacatedTrueAndIsApprovedTrue(int hostelId);
+    List<HostelUser> findByHostelIdAndIsApprovedFalseAndIsVacatedFalse(int hostelId);
 
 }

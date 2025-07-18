@@ -58,22 +58,22 @@ public class HostelOwnerController {
     }
 
     @GetMapping("/{id}")
-    public Optional<HostelOwner> getOwnerById(@PathVariable Integer id) {
+    public Optional<HostelOwner> getOwnerById(@PathVariable Long id) {
         return service.getOwnerById(id);
     }
 
     @PutMapping("/{id}")
-    public HostelOwner updateOwner(@PathVariable Integer id, @RequestBody HostelOwner owner) {
+    public HostelOwner updateOwner(@PathVariable Long id, @RequestBody HostelOwner owner) {
         return service.updateOwner(id, owner);
     }
 
     @DeleteMapping("/{id}")
-    public void deleteOwner(@PathVariable Integer id) {
+    public void deleteOwner(@PathVariable Long id) {
         service.deleteOwner(id);
     }
 
     @GetMapping("/{id}/profile-image")
-    public ResponseEntity<byte[]> getProfileImage(@PathVariable Integer id) {
+    public ResponseEntity<byte[]> getProfileImage(@PathVariable Long id) {
         byte[] image = service.getProfileImage(id);
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_TYPE, MediaType.IMAGE_JPEG_VALUE)
@@ -81,7 +81,7 @@ public class HostelOwnerController {
     }
 
     @GetMapping("/{id}/aadhar-front-image")
-    public ResponseEntity<byte[]> getAadharFrontImage(@PathVariable Integer id) {
+    public ResponseEntity<byte[]> getAadharFrontImage(@PathVariable Long id) {
         byte[] image = service.getAadharFrontImage(id);
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_TYPE, MediaType.IMAGE_JPEG_VALUE)
@@ -89,12 +89,13 @@ public class HostelOwnerController {
     }
 
     @GetMapping("/{id}/aadhar-back-image")
-    public ResponseEntity<byte[]> getAadharBackImage(@PathVariable Integer id) {
+    public ResponseEntity<byte[]> getAadharBackImage(@PathVariable Long id) {
         byte[] image = service.getAadharBackImage(id);
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_TYPE, MediaType.IMAGE_JPEG_VALUE)
                 .body(image);
     }
+
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestParam String username, @RequestParam String password) {
         try {

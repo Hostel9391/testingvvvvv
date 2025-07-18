@@ -6,12 +6,12 @@ import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.bliss.www.model.HostelOwner;
 import com.bliss.www.repository.HostelOwnerRepository;
 
-import org.springframework.transaction.annotation.Transactional;
 @Service
 public class HostelOwnerService {
 
@@ -46,11 +46,11 @@ public class HostelOwnerService {
         return repository.findAll();
     }
 
-    public Optional<HostelOwner> getOwnerById(Integer id) {
+    public Optional<HostelOwner> getOwnerById(Long id) {
         return repository.findById(id);
     }
 
-    public HostelOwner updateOwner(Integer id, HostelOwner newOwner) {
+    public HostelOwner updateOwner(Long id, HostelOwner newOwner) {
         return repository.findById(id).map(owner -> {
             owner.setFirstName(newOwner.getFirstName());
             owner.setLastName(newOwner.getLastName());
@@ -65,27 +65,28 @@ public class HostelOwnerService {
         }).orElse(null);
     }
 
-    public void deleteOwner(Integer id) {
+    public void deleteOwner(Long id) {
         repository.deleteById(id);
     }
 
-    public byte[] getProfileImage(Integer id) {
+    public byte[] getProfileImage(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("HostelOwner not found"))
                 .getProfileImage();
     }
 
-    public byte[] getAadharFrontImage(Integer id) {
+    public byte[] getAadharFrontImage(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("HostelOwner not found"))
                 .getAadharFrontImage();
     }
 
-    public byte[] getAadharBackImage(Integer id) {
+    public byte[] getAadharBackImage(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("HostelOwner not found"))
                 .getAadharBackImage();
     }
+
     @Transactional(readOnly = true)
     public Optional<HostelOwner> login(String username, String password) {
         Optional<HostelOwner> ownerOpt = repository.findByUsernameAndPasswordAndIsDeletedFalse(username, password);

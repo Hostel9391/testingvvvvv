@@ -10,7 +10,7 @@ import jakarta.persistence.Table;
 import lombok.Data;
 
 @Entity
-@Table(name = "hostel_owner_table_1")
+@Table(name = "hostel_owner_table")
 @Data
 public class HostelOwner {
 
@@ -41,6 +41,7 @@ public class HostelOwner {
 
     @Column(name = "is_deleted")
     private Boolean isDeleted = false;
+
 
     private String role;
 

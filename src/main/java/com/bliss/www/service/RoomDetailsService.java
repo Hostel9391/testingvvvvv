@@ -30,6 +30,10 @@ public class RoomDetailsService {
     public List<RoomDetails> getRoomsByHostelId(Integer hostelId) {
         return repository.findByHostelId(hostelId);
     }
+    
+    public List<String> getRoomNosByHostelId(Integer hostelId) {
+        return repository.findRoomNosByHostelId(hostelId);
+    }
 
 
     public RoomDetails updateRoom(Integer id, RoomDetails updatedRoom) {

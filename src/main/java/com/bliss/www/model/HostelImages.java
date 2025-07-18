@@ -8,7 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "hostel_image_Tables")
+@Table(name = "hostel_image_tables")
 public class HostelImages {
 
     @Id
