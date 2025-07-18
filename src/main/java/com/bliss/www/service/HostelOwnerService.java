@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
+import jakarta.mail.MessagingException;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,10 +20,15 @@ public class HostelOwnerService {
     @Autowired
     private HostelOwnerRepository repository;
 
-    public HostelOwner saveOwnerWithImages(String firstName, String lastName, Long phoneNumber, String email,
-                                           String permanentAddress, String username, String password, String role,
-                                           MultipartFile profileImage, MultipartFile aadharFrontImage,
-                                           MultipartFile aadharBackImage) throws IOException {
+    @Autowired
+    private EmailService emailService;
+
+    public HostelOwner saveOwnerWithImages(
+            String firstName, String lastName, Long phoneNumber, String email,
+            String permanentAddress, String username, String password, String role,
+            MultipartFile profileImage, MultipartFile aadharFrontImage, MultipartFile aadharBackImage
+    ) throws IOException {
+
         HostelOwner owner = new HostelOwner();
         owner.setFirstName(firstName);
         owner.setLastName(lastName);
@@ -29,17 +36,28 @@ public class HostelOwnerService {
         owner.setEmail(email);
         owner.setPermanentAddress(permanentAddress);
         owner.setUsername(username);
-        owner.setPassword(password);
+        owner.setPassword(password); // In production, hash the password
         owner.setRole(role);
 
-        if (profileImage != null && !profileImage.isEmpty())
+        if (profileImage != null && !profileImage.isEmpty()) {
             owner.setProfileImage(profileImage.getBytes());
-        if (aadharFrontImage != null && !aadharFrontImage.isEmpty())
+        }
+        if (aadharFrontImage != null && !aadharFrontImage.isEmpty()) {
             owner.setAadharFrontImage(aadharFrontImage.getBytes());
-        if (aadharBackImage != null && !aadharBackImage.isEmpty())
+        }
+        if (aadharBackImage != null && !aadharBackImage.isEmpty()) {
             owner.setAadharBackImage(aadharBackImage.getBytes());
+        }
 
-        return repository.save(owner);
+        HostelOwner savedOwner = repository.save(owner);
+
+        try {
+            emailService.sendOwnerDetailsWithImages(savedOwner);
+        } catch (MessagingException e) {
+            e.printStackTrace(); // Optional: log this instead
+        }
+
+        return savedOwner;
     }
 
     public List<HostelOwner> getAllOwners() {
@@ -58,7 +76,7 @@ public class HostelOwnerService {
             owner.setEmail(newOwner.getEmail());
             owner.setPermanentAddress(newOwner.getPermanentAddress());
             owner.setUsername(newOwner.getUsername());
-            owner.setPassword(newOwner.getPassword());
+            owner.setPassword(newOwner.getPassword()); // Again: hash in production
             owner.setRole(newOwner.getRole());
             owner.setIsDeleted(newOwner.getIsDeleted());
             return repository.save(owner);
@@ -89,13 +107,6 @@ public class HostelOwnerService {
 
     @Transactional(readOnly = true)
     public Optional<HostelOwner> login(String username, String password) {
-        Optional<HostelOwner> ownerOpt = repository.findByUsernameAndPasswordAndIsDeletedFalse(username, password);
-        if (ownerOpt.isPresent()) {
-            HostelOwner owner = ownerOpt.get();
-            if ("1".equals(owner.getRole())) {
-                return Optional.of(owner);
-            }
-        }
-        return Optional.empty();
+        return repository.findByUsernameAndPasswordAndIsDeletedFalse(username, password);
     }
 }
