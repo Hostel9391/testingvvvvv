@@ -12,7 +12,7 @@ import lombok.Data;
 
 @Entity
 @Data
-@Table(name = "Hostel_User_table")
+@Table(name = "Hostel_User_Images_table")
 public class HostelUser {
 
     @Id
@@ -37,12 +37,13 @@ public class HostelUser {
     private String paymentCompleted;
     private String feeAmount;
     private String email;
+    private String username;
     private String password;
     private String hostelname;
     private String createdDate;
     private Boolean vehicle;
     private Boolean termsConditions;
-    private Boolean isVacated = false;
+    private boolean isVacated = false;
     private Boolean isApproved = false;
 
     public Boolean getIsVacated() {

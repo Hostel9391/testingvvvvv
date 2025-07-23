@@ -50,6 +50,7 @@ public class HostelUserController {
             @RequestParam String paymentCompleted,
             @RequestParam String feeAmount,
             @RequestParam String email,
+            @RequestParam String username, // ✅ Make sure this is here
             @RequestParam String password,
             @RequestParam String hostelname,
             @RequestParam String createdDate,
@@ -62,11 +63,12 @@ public class HostelUserController {
         return hostelUserService.saveHostelUser(
                 hostelId, dateOfJoining, roomNumber, firstName, lastName, dateOfBirth, age,
                 aadhaarNumber, address, candidateMobileNumber, parentMobileNumber, purposeOfJoining,
-                vehicleNumber, nextFeeDate, paymentCompleted, feeAmount, email, password,
+                vehicleNumber, nextFeeDate, paymentCompleted, feeAmount, email, username, password,
                 hostelname, createdDate, vehicle, termsConditions,
                 profileImage, aadharFrontImage, aadharBackImage
         );
     }
+
 
 
     @GetMapping("/all")

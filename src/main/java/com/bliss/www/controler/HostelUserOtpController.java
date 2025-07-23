@@ -2,7 +2,6 @@ package com.bliss.www.controler;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -10,7 +9,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.bliss.www.service.HostelUserOtpService;
 
-@CrossOrigin(origins = "https://hostelmobileuserapp.netlify.app/")
+import jakarta.mail.MessagingException;
+
 @RestController
 @RequestMapping("/api/hosteluserotp")
 public class HostelUserOtpController {
@@ -20,11 +20,11 @@ public class HostelUserOtpController {
 
     @PostMapping("/send")
     public ResponseEntity<String> sendOtp(@RequestParam String email) {
-        String result = hostelUserOtpService.generateAndSendOtp(email);
-        if ("OTP sent successfully".equals(result)) {
+        try {
+            String result = hostelUserOtpService.sendOtpToEmail(email);
             return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.status(400).body(result);
+        } catch (MessagingException e) {
+            return ResponseEntity.status(500).body("Failed to send OTP: " + e.getMessage());
         }
     }
 
@@ -37,4 +37,6 @@ public class HostelUserOtpController {
             return ResponseEntity.status(400).body("Invalid or expired OTP");
         }
     }
+
+
 }

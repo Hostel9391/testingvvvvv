@@ -22,8 +22,8 @@ public class HostelUserService {
             int hostelId, String dateOfJoining, int roomNumber, String firstName, String lastName,
             String dateOfBirth, Integer age, String aadhaarNumber, String address, String candidateMobileNumber,
             String parentMobileNumber, String purposeOfJoining, String vehicleNumber, String nextFeeDate,
-            String paymentCompleted, String feeAmount, String email, String password, String hostelname,
-            String createdDate, Boolean vehicle, Boolean termsConditions,
+            String paymentCompleted, String feeAmount, String email, String username, String password,
+            String hostelname, String createdDate, Boolean vehicle, Boolean termsConditions,
             MultipartFile profileImage, MultipartFile aadharFrontImage, MultipartFile aadharBackImage
     ) throws IOException {
 
@@ -45,6 +45,7 @@ public class HostelUserService {
         hostelUser.setPaymentCompleted(paymentCompleted);
         hostelUser.setFeeAmount(feeAmount);
         hostelUser.setEmail(email);
+        hostelUser.setUsername(username); // ✅ This was missing
         hostelUser.setPassword(password);
         hostelUser.setHostelname(hostelname);
         hostelUser.setCreatedDate(createdDate);
@@ -53,7 +54,6 @@ public class HostelUserService {
         hostelUser.setIsVacated(false);
         hostelUser.setIsApproved(false);
 
-        // Store raw image bytes without encryption
         if (profileImage != null && !profileImage.isEmpty()) {
             hostelUser.setProfileImage(profileImage.getBytes());
         }
@@ -66,6 +66,7 @@ public class HostelUserService {
 
         return hostelUserRepository.save(hostelUser);
     }
+
 
     public HostelUser updateHostelUserImages(Long userId, MultipartFile aadharFrontImage, MultipartFile aadharBackImage, MultipartFile profileImage) throws IOException {
         HostelUser user = hostelUserRepository.findById(userId)

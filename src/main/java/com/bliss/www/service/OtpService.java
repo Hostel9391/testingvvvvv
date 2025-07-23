@@ -33,47 +33,7 @@ public class OtpService {
     private String generateOtpCode() {
         return String.format("%06d", new Random().nextInt(1_000_000));
     }
-
-//    @Transactional
-//    public String sendOtpToEmail(String rawEmail) throws MessagingException {
-//        String email = rawEmail.trim().toLowerCase();
-//
-//        Optional<HostelOwner> existingOwnerOpt = hostelOwnerRepository.findByEmail(email);
-//
-//        if (existingOwnerOpt.isPresent()) {
-//            HostelOwner owner = existingOwnerOpt.get();
-//            if (!Boolean.TRUE.equals(owner.getIsDeleted())) {
-//                return "Email already exists.";
-//            } else {
-//                hostelOwnerRepository.deleteById(owner.getId());
-//                System.out.println("Deleted logically removed owner: " + email);
-//            }
-//        }
-//
-//        String otpCode = generateOtpCode();
-//        LocalDateTime expiryTime = LocalDateTime.now().plusMinutes(10);
-//
-//        otpRepository.findByEmail(email).ifPresent(otpRepository::delete);
-//
-//        Otp otp = new Otp(email, otpCode, expiryTime);
-//        otpRepository.save(otp);
-//
-//        sendEmail(email, otpCode);
-//        System.out.println("OTP sent to email: " + email);
-//
-//        return "OTP sent successfully.";
-//    }
-//
-//    private void sendEmail(String to, String otpCode) throws MessagingException {
-//        MimeMessage message = mailSender.createMimeMessage();
-//        MimeMessageHelper helper = new MimeMessageHelper(message, false);
-//        helper.setTo(to);
-//        helper.setSubject("Your OTP Code");
-//        helper.setText("Your OTP code is: " + otpCode);
-//        mailSender.send(message);
-//    }
-    
-    
+ 
     @Transactional
     public String sendOtpToEmail(String rawEmail) throws MessagingException {
         String email = rawEmail.trim().toLowerCase();

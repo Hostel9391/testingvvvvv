@@ -1,64 +1,81 @@
 package com.bliss.www.service;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 import java.util.Random;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import com.bliss.www.model.HostelUser;
 import com.bliss.www.model.HostelUserOtp;
 import com.bliss.www.repository.HostelUserOtpRepository;
 import com.bliss.www.repository.HostelUserRepository;
 
+import jakarta.mail.MessagingException;
+import jakarta.mail.internet.MimeMessage;
+
 @Service
 public class HostelUserOtpService {
 
-    @Autowired
-    private HostelUserOtpRepository hostelUserOtpRepository;
-    
-    @Autowired
-    private HostelUserRepository hostelUserRepository;
-
-
+	 @Autowired
+	    private HostelUserOtpRepository hostelUserOtpRepository;
+	    
+	    @Autowired
+	    private HostelUserRepository hostelUserRepository;
     @Autowired
     private JavaMailSender mailSender;
 
-    private String generateOtp() {
-        Random random = new Random();
-        int number = 100000 + random.nextInt(900000);
-        return String.valueOf(number);
+    private String generateOtpCode() {
+        return String.format("%06d", new Random().nextInt(1_000_000));
     }
 
-    public String generateAndSendOtp(String email) {
-        // Check if email already exists in hostel_user_table
-        boolean emailExists = hostelUserRepository.findAll()
-                                   .stream()
-                                   .anyMatch(user -> email.equalsIgnoreCase(user.getEmail()));
+    @Transactional
+    public String sendOtpToEmail(String rawEmail) throws MessagingException {
+        String email = rawEmail.trim().toLowerCase();
+        System.out.println("Sending OTP to: " + email);
 
-        if (emailExists) {
-            return "This email is already registered";
+        // Check if user already exists
+        Optional<HostelUser> existingUserOpt = hostelUserRepository.findByEmail(email);
+        if (existingUserOpt.isPresent()) {
+            return "Warning: Email already exists in HostelUser records.";
         }
 
-        String otpCode = generateOtp();
-        LocalDateTime expiryTime = LocalDateTime.now().plusMinutes(5);
+        // Generate OTP
+        String otpCode = generateOtpCode();
+        LocalDateTime expiryTime = LocalDateTime.now().plusMinutes(10);
+        System.out.println("Generated OTP: " + otpCode + ", Expires at: " + expiryTime);
 
-        HostelUserOtp otp = hostelUserOtpRepository.findByEmail(email).orElse(new HostelUserOtp());
-        otp.setEmail(email);
-        otp.setCode(otpCode);
-        otp.setExpiryTime(expiryTime);
+        // Save or update OTP
+        Optional<HostelUserOtp> existingOtpOpt = hostelUserOtpRepository.findByEmail(email);
+        HostelUserOtp otp;
+        if (existingOtpOpt.isPresent()) {
+            otp = existingOtpOpt.get();
+            otp.setCode(otpCode);
+            otp.setExpiryTime(expiryTime);
+        } else {
+            otp = new HostelUserOtp(email, otpCode, expiryTime);
+        }
+
         hostelUserOtpRepository.save(otp);
 
-        SimpleMailMessage message = new SimpleMailMessage();
-        message.setTo(email);
-        message.setSubject("Your Hostel User OTP Code");
-        message.setText("Your OTP is: " + otpCode + ". It will expire in 5 minutes.");
-        mailSender.send(message);
+        // Send OTP email
+        sendEmail(email, otpCode);
 
-        return "OTP sent successfully";
+        return "OTP sent successfully.";
     }
 
+    private void sendEmail(String to, String otpCode) throws MessagingException {
+        MimeMessage message = mailSender.createMimeMessage();
+        MimeMessageHelper helper = new MimeMessageHelper(message, false);
+        helper.setTo(to);
+        helper.setSubject("Your OTP Code");
+        helper.setText("Your OTP code is: " + otpCode);
+        mailSender.send(message);
+    }
 
     public boolean verifyOtp(String email, String code) {
         return hostelUserOtpRepository.findByEmailAndCode(email, code)
