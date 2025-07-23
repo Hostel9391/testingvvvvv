@@ -9,7 +9,7 @@ import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "Review")
+@Table(name = "Review_table")
 public class Review {
     
 	@Id

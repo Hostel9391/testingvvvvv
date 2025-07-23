@@ -9,7 +9,7 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name = "Holidays")
+@Table(name = "holidays_table")
 public class Holiday {
     
     @Id

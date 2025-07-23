@@ -11,7 +11,7 @@ import lombok.Data;
 
 @Entity
 @Data
-@Table(name = "hostelUserImages_tables")
+@Table(name = "hostel_UserImages_tables")
 public class HostelUserImages {
 
     @Id
