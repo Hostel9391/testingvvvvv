@@ -19,7 +19,10 @@ import com.bliss.www.service.HostelOwnerInfoService;
 
 @RestController
 @RequestMapping("/api/hostel-owner-info")
-@CrossOrigin(origins = "https://hostelmobileapp.netlify.app/")
+@CrossOrigin(origins = {
+	    "https://staytrakk.netlify.app",
+	    "https://stayleeapp.netlify.app"
+	})
 public class HostelOwnerInfoController {
 
     @Autowired

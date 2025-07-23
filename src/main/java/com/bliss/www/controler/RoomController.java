@@ -3,7 +3,6 @@ package com.bliss.www.controler;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.ComponentScan;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -20,8 +19,10 @@ import org.springframework.web.bind.annotation.RestController;
 import com.bliss.www.model.Room;
 import com.bliss.www.service.RoomService;
 
-@CrossOrigin(origins = "https://hostelmobileapp.netlify.app/")
-@ComponentScan(basePackages = {"com.bliss.www.controller", "com.bliss.www.service"})
+@CrossOrigin(origins = {
+	    "https://staytrakk.netlify.app",
+	    "https://stayleeapp.netlify.app"
+	})
 @RestController
 @RequestMapping("/api/rooms")
 public class RoomController {

@@ -12,7 +12,10 @@ import com.bliss.www.service.OtpService;
 
 import jakarta.mail.MessagingException;
 
-@CrossOrigin(origins = "https://hostelmobileapp.netlify.app/")
+@CrossOrigin(origins = {
+	    "https://staytrakk.netlify.app",
+	    "https://stayleeapp.netlify.app"
+	})
 @RestController
 @RequestMapping("/api/otp")
 public class OtpController {

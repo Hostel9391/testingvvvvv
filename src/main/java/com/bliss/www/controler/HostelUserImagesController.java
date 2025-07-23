@@ -26,7 +26,10 @@ import com.bliss.www.service.HostelUserImagesService;
 
 @RestController
 @RequestMapping("/hostelUserImages")
-@CrossOrigin(origins = "https://hostelmobileapp.netlify.app/")
+@CrossOrigin(origins = {
+	    "https://staytrakk.netlify.app",
+	    "https://stayleeapp.netlify.app"
+	})
 public class HostelUserImagesController {
 
     @Autowired

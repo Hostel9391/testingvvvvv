@@ -19,7 +19,10 @@ import com.bliss.www.service.HolidayService;
 
 @RestController
 @RequestMapping("/api/holidays")
-@CrossOrigin(origins = "https://hostelmobileapp.netlify.app/")
+@CrossOrigin(origins = {
+	    "https://staytrakk.netlify.app",
+	    "https://stayleeapp.netlify.app/"
+	})
 public class HolidayController {
 
     @Autowired

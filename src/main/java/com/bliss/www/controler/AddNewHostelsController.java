@@ -29,7 +29,10 @@ import com.bliss.www.service.AddNewHostelsService;
 
 @RestController
 @RequestMapping("/api/addnewhostels")
-@CrossOrigin(origins = "https://hostelmobileapp.netlify.app/")
+@CrossOrigin(origins = {
+	    "https://staytrakk.netlify.app",
+	    "https://stayleeapp.netlify.app"
+	})
 public class AddNewHostelsController {
 
     @Autowired
