@@ -17,6 +17,7 @@ import jakarta.mail.MessagingException;
 @CrossOrigin(origins = {
 	    "https://staytrakk.netlify.app",
 	    "https://stayleeapp.netlify.app"
+	
 	})
 public class HostelUserOtpController {
 
