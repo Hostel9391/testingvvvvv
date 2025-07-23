@@ -15,5 +15,6 @@ public interface HostelUserRepository extends JpaRepository<HostelUser, Long> {
     List<HostelUser> findByHostelIdAndIsVacatedTrueAndIsApprovedTrue(int hostelId);
     List<HostelUser> findByHostelIdAndIsApprovedFalseAndIsVacatedFalse(int hostelId);
     Optional<HostelUser> findByEmail(String email);
+    Optional<HostelUser> findByUsernameAndPassword(String username, String password);
 
 }

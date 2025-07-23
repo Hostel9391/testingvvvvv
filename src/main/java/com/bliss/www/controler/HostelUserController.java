@@ -145,5 +145,20 @@ public class HostelUserController {
     public List<HostelUser> getUnapprovedUsersByHostelId(@PathVariable int hostelId) {
         return hostelUserService.getUnapprovedUsersByHostelId(hostelId);
     }
+    @PostMapping("/loginUser")
+    public ResponseEntity<?> loginHostelUser(@RequestParam String username, @RequestParam String password) {
+        try {
+            Optional<HostelUser> user = hostelUserService.login(username, password);
+            if (user.isPresent()) {
+                return ResponseEntity.ok(user.get());
+            } else {
+                return ResponseEntity.status(401).body("Invalid username or password");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body("Internal server error");
+        }
+    }
+
     
 }

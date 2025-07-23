@@ -12,7 +12,7 @@ import lombok.Data;
 
 @Entity
 @Data
-@Table(name = "Hostel_User_Images_table")
+@Table(name = "Hostel_User_table")
 public class HostelUser {
 
     @Id

@@ -12,6 +12,8 @@ import com.bliss.www.dto.HostelUserUpdateDTO;
 import com.bliss.www.model.HostelUser;
 import com.bliss.www.repository.HostelUserRepository;
 
+import jakarta.transaction.Transactional;
+
 @Service
 public class HostelUserService {
 
@@ -167,5 +169,9 @@ public class HostelUserService {
     
     public List<HostelUser> getUnapprovedUsersByHostelId(int hostelId) {
         return hostelUserRepository.findByHostelIdAndIsApprovedFalseAndIsVacatedFalse(hostelId);
+    }
+    @Transactional 
+    public Optional<HostelUser> login(String username, String password) {
+        return hostelUserRepository.findByUsernameAndPassword(username, password);
     }
 }
