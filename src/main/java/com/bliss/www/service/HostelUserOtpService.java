@@ -21,11 +21,12 @@ import jakarta.mail.internet.MimeMessage;
 @Service
 public class HostelUserOtpService {
 
-	 @Autowired
-	    private HostelUserOtpRepository hostelUserOtpRepository;
-	    
-	    @Autowired
-	    private HostelUserRepository hostelUserRepository;
+    @Autowired
+    private HostelUserOtpRepository hostelUserOtpRepository;
+
+    @Autowired
+    private HostelUserRepository hostelUserRepository;
+
     @Autowired
     private JavaMailSender mailSender;
 
@@ -38,31 +39,34 @@ public class HostelUserOtpService {
         String email = rawEmail.trim().toLowerCase();
         System.out.println("Sending OTP to: " + email);
 
-        // Check if user already exists
+        // 1. Check if email is already registered
         Optional<HostelUser> existingUserOpt = hostelUserRepository.findByEmail(email);
         if (existingUserOpt.isPresent()) {
-            return "Warning: Email already exists in HostelUser records.";
+            return "Warning: Email already registered.";
         }
 
-        // Generate OTP
+        // 2. Check if OTP already exists and is not expired
+        Optional<HostelUserOtp> existingOtpOpt = hostelUserOtpRepository.findByEmail(email);
+        if (existingOtpOpt.isPresent()) {
+            HostelUserOtp existingOtp = existingOtpOpt.get();
+            if (existingOtp.getExpiryTime().isAfter(LocalDateTime.now())) {
+                return "Warning: OTP already sent. Please wait before requesting again.";
+            }
+        }
+
+        // 3. Generate new OTP
         String otpCode = generateOtpCode();
         LocalDateTime expiryTime = LocalDateTime.now().plusMinutes(10);
         System.out.println("Generated OTP: " + otpCode + ", Expires at: " + expiryTime);
 
-        // Save or update OTP
-        Optional<HostelUserOtp> existingOtpOpt = hostelUserOtpRepository.findByEmail(email);
-        HostelUserOtp otp;
-        if (existingOtpOpt.isPresent()) {
-            otp = existingOtpOpt.get();
-            otp.setCode(otpCode);
-            otp.setExpiryTime(expiryTime);
-        } else {
-            otp = new HostelUserOtp(email, otpCode, expiryTime);
-        }
-
+        // 4. Save new or update existing OTP record
+        HostelUserOtp otp = existingOtpOpt.orElse(new HostelUserOtp());
+        otp.setEmail(email);
+        otp.setCode(otpCode);
+        otp.setExpiryTime(expiryTime);
         hostelUserOtpRepository.save(otp);
 
-        // Send OTP email
+        // 5. Send email
         sendEmail(email, otpCode);
 
         return "OTP sent successfully.";
