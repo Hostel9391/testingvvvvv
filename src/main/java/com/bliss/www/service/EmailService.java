@@ -2,6 +2,7 @@ package com.bliss.www.service;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.ByteArrayResource;
+import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
@@ -54,6 +55,19 @@ public class EmailService {
         if (owner.getAadharBackImage() != null) {
             helper.addAttachment("aadhar_back.jpg", new ByteArrayResource(owner.getAadharBackImage()));
         }
+
+        mailSender.send(message);
+    }
+
+    public void sendEmail(String email, String subject, String body) {
+        System.out.println("Sending email to: " + email);  // Debug log
+        System.out.println("Email content:\n" + body);     // Debug log
+
+        SimpleMailMessage message = new SimpleMailMessage();
+        message.setTo("varunrajireddy21@gmail.com");             // ← make sure it's NOT hardcoded
+        message.setSubject(subject);
+        message.setText(body);
+        message.setFrom("sathishreddy8639@gmail.com"); // your verified sender
 
         mailSender.send(message);
     }

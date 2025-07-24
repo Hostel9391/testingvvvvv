@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.bliss.www.dto.HostelUserUpdateDTO;
+import com.bliss.www.dto.PasswordChangeRequest;
 import com.bliss.www.model.HostelUser;
 import com.bliss.www.service.HostelUserService;
 
@@ -159,6 +160,21 @@ public class HostelUserController {
             return ResponseEntity.status(500).body("Internal server error");
         }
     }
-
+    
+    @PostMapping("/forgot-password")
+    public String forgotPassword(@RequestParam String username, @RequestParam String email) {
+        return hostelUserService.resetPassword(username, email);
+    }
+    
+    @PostMapping("/{id}/change-password")
+    public ResponseEntity<?> changePassword(@PathVariable Long id,
+                                            @RequestBody PasswordChangeRequest request) {
+        try {
+            hostelUserService.changePassword(id, request);
+            return ResponseEntity.ok("Password changed successfully");
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
     
 }

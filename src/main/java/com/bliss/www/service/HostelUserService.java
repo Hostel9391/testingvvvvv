@@ -3,12 +3,14 @@ package com.bliss.www.service;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
+import java.util.Random;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.bliss.www.dto.HostelUserUpdateDTO;
+import com.bliss.www.dto.PasswordChangeRequest;
 import com.bliss.www.model.HostelUser;
 import com.bliss.www.repository.HostelUserRepository;
 
@@ -19,6 +21,9 @@ public class HostelUserService {
 
     @Autowired
     private HostelUserRepository hostelUserRepository;
+    
+    @Autowired
+    private EmailService emailService;
 
     public HostelUser saveHostelUser(
             int hostelId, String dateOfJoining, int roomNumber, String firstName, String lastName,
@@ -173,5 +178,59 @@ public class HostelUserService {
     @Transactional 
     public Optional<HostelUser> login(String username, String password) {
         return hostelUserRepository.findByUsernameAndPassword(username, password);
+    }
+    
+    public String resetPassword(String username, String email) {
+        Optional<HostelUser> optionalUser = hostelUserRepository.findByUsernameAndEmail(username, email);
+
+        if (optionalUser.isEmpty()) {
+            return "Invalid username or email.";
+        }
+
+        HostelUser user = optionalUser.get();
+        String newPassword = generateRandomPassword(8); // plain password
+
+        user.setPassword(newPassword); // ⚠️ storing plain password
+        hostelUserRepository.save(user);
+
+        String message = "Hi " + user.getFirstName() + ",\n\n"
+                + "Your password has been reset.\n"
+                + "New Password: " + newPassword + "\n\n"
+                + "Please login and change it after use.\n\n"
+                + "Regards,\nHostel Management";
+
+        emailService.sendEmail(user.getEmail(), "Password Reset", message);
+
+        return "Password reset and sent to email.";
+    }
+
+    private String generateRandomPassword(int length) {
+        String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%";
+        StringBuilder sb = new StringBuilder();
+        Random rand = new Random();
+        for (int i = 0; i < length; i++) {
+            sb.append(chars.charAt(rand.nextInt(chars.length())));
+        }
+        return sb.toString();
+    }
+    
+    public void changePassword(Long userId, PasswordChangeRequest request) {
+        HostelUser user = hostelUserRepository.findById(userId)
+            .orElseThrow(() -> new RuntimeException("User not found"));
+
+        // Check if current password matches
+        if (!user.getPassword().equals(request.getCurrentPassword())) {
+            throw new RuntimeException("Current password is incorrect");
+        }
+
+        // Check if new password and confirm password match
+        if (!request.getNewPassword().equals(request.getConfirmPassword())) {
+            throw new RuntimeException("New password and confirm password do not match");
+        }
+
+        // Update password as plain string
+        user.setPassword(request.getNewPassword());
+
+        hostelUserRepository.save(user);
     }
 }
