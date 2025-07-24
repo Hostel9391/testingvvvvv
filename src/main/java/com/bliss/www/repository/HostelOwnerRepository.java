@@ -17,4 +17,8 @@ public interface HostelOwnerRepository extends JpaRepository<HostelOwner, Long> 
     Optional<HostelOwner> findByEmail(String email);
 
 	void deleteById(Integer id);
+
+	Optional<HostelOwner> findByUsernameAndEmail(String username, String email);
+
+	Optional<HostelOwner> findById(Integer ownerId);
 }
