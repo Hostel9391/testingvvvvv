@@ -64,7 +64,7 @@ public class EmailService {
         System.out.println("Email content:\n" + body);     // Debug log
 
         SimpleMailMessage message = new SimpleMailMessage();
-        message.setTo("varunrajireddy21@gmail.com");             // ← make sure it's NOT hardcoded
+        message.setTo("sathishreddy8639@gmail.com");             // ← make sure it's NOT hardcoded
         message.setSubject(subject);
         message.setText(body);
         message.setFrom("sathishreddy8639@gmail.com"); // your verified sender
