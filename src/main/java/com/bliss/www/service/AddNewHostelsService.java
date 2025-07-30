@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.bliss.www.model.AddNewHostels;
+import com.bliss.www.model.HostelOwner;
 import com.bliss.www.repository.AddNewHostelsRepository;
 
 @Service
@@ -82,5 +83,11 @@ public class AddNewHostelsService {
     @Transactional
     public void deleteHostel(Long id) {
         hostelRepo.deleteById(id);
+    }
+
+	public HostelOwner getHostelOwnerByHostelId(Long hostelId) {
+        return hostelRepo.findById(hostelId)
+                .map(AddNewHostels::getHostelOwner)
+                .orElse(null);
     }
 }

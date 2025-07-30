@@ -1,6 +1,7 @@
 package com.bliss.www.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
@@ -19,4 +20,6 @@ public interface AddNewHostelsRepository extends JpaRepository<AddNewHostels, Lo
     @Transactional
     @Query("UPDATE AddNewHostels h SET h.googleMapAddress = :googleMapAddress WHERE h.id = :id")
     int updateGoogleMapAddressById(Long id, String googleMapAddress);
+    
+    Optional<AddNewHostels> findById(Long id);
 }

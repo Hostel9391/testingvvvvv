@@ -25,6 +25,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.bliss.www.dto.AddNewHostelsDTO;
 import com.bliss.www.model.AddNewHostels;
+import com.bliss.www.model.HostelOwner;
 import com.bliss.www.service.AddNewHostelsService;
 
 @RestController
@@ -157,4 +158,11 @@ public class AddNewHostelsController {
         hostelService.deleteHostel(id);
         return ResponseEntity.noContent().build();
     }
+    
+    @GetMapping("/api/addnewhostels/{hostelId}/owner")
+    public ResponseEntity<HostelOwner> getHostelOwner(@PathVariable Long hostelId) {
+        HostelOwner owner = hostelService.getHostelOwnerByHostelId(hostelId);
+        return owner != null ? ResponseEntity.ok(owner) : ResponseEntity.notFound().build();
+    }
+
 }
