@@ -3,6 +3,7 @@ package com.bliss.www.controler;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,6 +18,10 @@ import com.bliss.www.service.NotificationService;
 
 @RestController
 @RequestMapping("/api/notifications")
+@CrossOrigin(origins = {
+	    "https://staytrakk.netlify.app",
+	    "https://stayleeapp.netlify.app/"
+	})
 public class NotificationController {
 
     private final NotificationService service;
