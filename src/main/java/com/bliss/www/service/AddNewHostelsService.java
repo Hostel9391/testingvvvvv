@@ -85,7 +85,7 @@ public class AddNewHostelsService {
         hostelRepo.deleteById(id);
     }
 
-	public HostelOwner getHostelOwnerByHostelId(Long hostelId) {
+    public HostelOwner getHostelOwnerByHostelId(Long hostelId) {
         return hostelRepo.findById(hostelId)
                 .map(AddNewHostels::getHostelOwner)
                 .orElse(null);
