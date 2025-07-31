@@ -1,5 +1,7 @@
 package com.bliss.www.model;
 
+import org.springframework.web.multipart.MultipartFile;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -12,7 +14,7 @@ import lombok.Data;
 
 @Entity
 @Data
-@Table(name = "Hostel_User_table")
+@Table(name = "hostel_user_table")
 public class HostelUser {
 
     @Id
@@ -45,6 +47,13 @@ public class HostelUser {
     private Boolean termsConditions;
     private boolean isVacated = false;
     private Boolean isApproved = false;
+    
+    @Lob
+    @Column(name = "profile_image")
+    private byte[] profileImage;
+    
+    private String aadhaarFrontEncryptedFileName;
+    private String aadhaarBackEncryptedFileName;
 
     public Boolean getIsVacated() {
         return isVacated;
@@ -62,13 +71,9 @@ public class HostelUser {
         this.isApproved = isApproved;
     }
 
-    @Lob
-    @Column(name = "profile_image")
-    private byte[] profileImage;
+	 
 
-    @Lob
-    private byte[] aadharFrontImage;
+     
 
-    @Lob
-    private byte[] aadharBackImage;
+    
 }

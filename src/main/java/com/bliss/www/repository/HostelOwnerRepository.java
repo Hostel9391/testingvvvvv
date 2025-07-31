@@ -31,8 +31,5 @@ public interface HostelOwnerRepository extends JpaRepository<HostelOwner, Long> 
 //	    List<HostelOwnerDetailsDTO> findHostelOwnerDetailsByHostelId(Long hostelId);
 //	
 	 
-	
-	@Query("SELECT ho FROM HostelOwner ho WHERE ho.id = " +
-	           "(SELECT ah.ownerId FROM AddNewHostels ah WHERE ah.id = :hostelId)")
-	    HostelOwner findOwnerByHostelId(@Param("hostelId") Long hostelId);
+	 
 }
