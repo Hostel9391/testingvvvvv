@@ -23,7 +23,7 @@ public interface HostelOwnerRepository extends JpaRepository<HostelOwner, Long> 
 
 	Optional<HostelOwner> findByUsernameAndEmail(String username, String email);
 
-	Optional<HostelOwner> findById(Integer ownerId);
+//	Optional<HostelOwner> findById(Integer ownerId);
 	
 //	@Query("SELECT new com.bliss.www.dto.HostelOwnerDetailsDTO(ho.id, ho.firstName, ho.lastName, ho.phoneNumber, ho.email, ho.permanentAddress, ho.username, ho.role) " +
 //	           "FROM AddNewHostels anh JOIN HostelOwner ho ON anh.ownerId = ho.id " +

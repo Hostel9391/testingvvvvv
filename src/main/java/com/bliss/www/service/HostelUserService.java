@@ -19,7 +19,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.bliss.www.dto.HostelUserDTO;
 import com.bliss.www.dto.HostelUserUpdateDTO;
 import com.bliss.www.dto.PasswordChangeRequest;
 import com.bliss.www.model.HostelUser;

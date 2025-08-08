@@ -22,6 +22,7 @@ public interface HostelUserRepository extends JpaRepository<HostelUser, Long> {
     @Query("SELECT u FROM HostelUser u WHERE LOWER(u.username) = LOWER(:username) AND LOWER(u.email) = LOWER(:email)")
     Optional<HostelUser> findByUsernameAndEmailIgnoreCase(@Param("username") String username, @Param("email") String email);
 	Optional<HostelUser> findByUsernameAndEmail(String username, String email);
+	Optional<HostelUser> findByHostelId(Long hostelId);
 
 
 }
